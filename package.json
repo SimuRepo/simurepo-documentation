@@ -1,0 +1,12 @@
+{
+  "name": "simurepo-guides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build"
+  },
+  "devDependencies": {
+    "marked": "18.4.4"
+  }
+}
