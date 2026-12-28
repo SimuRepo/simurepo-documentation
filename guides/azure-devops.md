@@ -6,7 +6,7 @@ Use this guide to connect an Azure Repos Git repository in **Azure DevOps Servic
 
 ## Before you start
 
-- In Azure DevOps, check that you can open the repository and read files on its default branch. A personal access token (PAT) can only use permissions your account already has.
+- In Azure DevOps, check that you can open the repository and read files on the branch you intend to analyse. A personal access token (PAT) can only use permissions your account already has.
 - In SimuRepo, sign in with Microsoft and open **Administration**. For a new installation, choose **Continue setup** to create a tenant, workspace and project in order. Review and confirm each change. If the project already exists, open **Projects**.
 - Check that your organisation permits local analysis of this repository. Connecting checks metadata. Analysis downloads a snapshot only when you request it.
 
@@ -31,7 +31,15 @@ For example, if the repository address is `https://dev.azure.com/example-team/Cu
 3. Select `Customer Portal` under **Azure DevOps project**, then `WebApp` under **Repository**. Changing projects clears the repository selection.
 4. Choose **Connect repository**.
 
-Check the repository, default branch and commit shown under **Review the connection**. If any are wrong, choose **Change repository** to return to the lists or **Disconnect** to change the organisation or PAT. No source archive has been downloaded at this point.
+## Choose the branch
+
+Under **Review the connection**, check the repository. Use **Change repository** to return to the lists or **Disconnect** to change the organisation or PAT.
+
+- Select **Branch to analyse** for a one-time choice. Check the displayed commit before analysing.
+- Choose **Set as SimuRepo default** to remember that branch for everyone using this repository in this SimuRepo project. On the next connection, SimuRepo selects the saved branch and looks up its latest commit.
+- Choose **Follow Azure DevOps default** to remove the saved preference and use the repository's default again.
+
+These controls leave Azure DevOps unchanged. Saving a preference requires no additional PAT permissions and downloads no source files.
 
 ## Analyse and save the results
 
@@ -45,7 +53,7 @@ SimuRepo keeps the PAT in memory for this connection and clears it after analysi
 
 - **Token creation is unavailable.** Ask your Azure DevOps administrator whether your organisation permits a short-lived PAT with Code (Read).
 - **Connection failed.** Recheck the organisation, PAT expiry and Code (Read) scope. Confirm the token owner can open the repository. If the token expired or was revoked, create a replacement with the same minimal scope.
-- **No default branch or commit.** Ask the repository owner to confirm the repository has a commit and a default branch.
+- **Default branch unavailable.** Choose an available branch and save a replacement default if needed. If no branches appear, check that you can read a branch with at least one commit.
 - **Connection succeeded but analysis failed.** Check for supported source files. The local connector accepts archives up to 64 MiB compressed and 192 MiB expanded, with up to 8,000 selected files totalling 48 MiB. It skips individual files over 2 MiB. Extra PAT permissions will not change these limits.
 
 [Manage access](manage.md) · [Troubleshooting](help.md) · [Return to the help centre](../README.md)
