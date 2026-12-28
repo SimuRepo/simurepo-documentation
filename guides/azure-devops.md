@@ -147,6 +147,8 @@ When you select a screen, SimuRepo checks its imports before enabling **Run repo
 
 - Exported JSX and TSX components can use React, React DOM, static relative imports and self-contained CSS. Root `tsconfig.base.json` and `tsconfig.json` can provide exact or wildcard workspace paths. Each screen can use up to 300 files and 8 MiB.
 - With the local React 18 UI image installed, SimuRepo checks supported versions from one root Yarn Classic or npm v2/v3 lockfile. The image supplies React and React DOM 18.3.1, Material UI 5.18.0, Emotion React 11.14.0, Emotion Styled 11.14.0 and React Hook Form 7.82.0. Detected form context hooks receive an empty practice form. The same image serves all compatible projects.
+- SimuRepo follows the selected exports through shared re-export files. If the notice says **sample component inputs**, the preview supplies empty lists, objects or simple example values for supported TypeScript props. These values can change which controls appear.
+- **Offline icons** uses Iconify React 6.0.2 with local icon data. Icons that normally download can be blank. **Services disabled** means supported React Query reads stay idle, Axios requests are rejected locally and toast notifications are suppressed. Lists populated by a service may be empty. No success message or live submission is guaranteed.
 - A successful import check cannot guarantee the component will render. Other libraries, custom providers, required props, remote data and sign-in can still prevent a screen from running. SimuRepo never installs project packages or runs project scripts. Choose another linked screen, continue with the illustrative simulation or use a separately prepared exercise.
 
 ### Open a prepared offline screen
