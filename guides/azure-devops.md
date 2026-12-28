@@ -95,6 +95,16 @@ Tasks with the same name in the same section share a card. Use **Journey path** 
 
 Existing reports can use links already captured. To capture additional simple named navigation handlers, preview a fresh analysis. Download your drafts before replacing findings because saving a replacement clears them.
 
+## Check fields in a form
+
+SimuRepo follows uniquely named components inside the selected feature, including nested controls in shared files. New analyses recognise common dropdowns, date pickers, switches, registered inputs and form controllers. A simple submit handler can link a form to the next screen. A link does not prove that submission succeeded.
+
+- **Required** indicates a static rule. If a required field is missing from the suggestion, expand **Selected controls omitted** and insert it. If it was never selected, use **Revise selection** first.
+- **Conditional** means the control may only appear on one branch. Check when it appears before including it. **Optional** indicates an explicit false requirement. Without a rule, the requirement is unknown.
+- **Conditional requirement** and **format check** indicate rules to verify in the application. Practice does not execute application rules.
+
+If no fields appear, check for custom widgets, data-driven forms or components from another feature. Add missing instructions manually. Existing reports can reuse captured component links. To capture additional controls, choose **Refresh analysis** and **Preview feature discovery**. Download existing drafts before saving replacement findings.
+
 ## Draft with local AI
 
 In the Windows development portal, open a business task and choose **Draft with local AI**. You can try this in the analysis preview before replacing saved findings. A model must be installed on the computer running the portal. If it is unavailable, the manual editor still works.
