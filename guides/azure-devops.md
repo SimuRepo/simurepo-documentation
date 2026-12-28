@@ -93,7 +93,9 @@ To check for a newer commit, open **Administration**, **Projects**, **Manage con
 
 In the Windows development portal, open a business task and choose **Draft with local AI**. You can try this in the analysis preview before replacing saved findings. A model must be installed on the computer running the portal. If it is unavailable, the manual editor still works.
 
-1. Check **Final action** first. SimuRepo suggests an ending and reserves the last step for that control. Changing it removes the previous ending from your selection. Select it again if you need it earlier in the journey.
+If **Journey form** appears, check the selected form or choose one. SimuRepo uses folder and file names to separate related forms. Only the chosen form, its matching test titles and recognised shared navigation are available. Switching forms resets your selection. Check that the suggested form matches the task you want to teach.
+
+1. Check **Final action**. If there is no suggested ending, choose an action you have verified in the application. Test helpers cannot supply the final action. If the ending is missing, use the manual editor. SimuRepo reserves the last step for the selected control. Changing it removes the previous ending from your selection. Select it again if you need it earlier in the journey.
    - Start with the suggested controls or choose **Clear other controls** to keep only the ending. **Find a control** searches all eligible labels and groups for the task. Filtering keeps your selection. **Reset selection** restores the suggested controls and ending.
    - Select between 2 and 32 controls, including the final action. The initial selection has up to 12. Common exit actions such as Cancel and Retry are excluded. You can include up to ten test titles.
 2. Expand **Preview exact data for local AI**. Check the title, labels and optional test titles for sensitive information. Group numbers distinguish components without sending file names. Only use information your organisation allows you to process. The model receives no raw source files, PATs, form entries or draft edits.
