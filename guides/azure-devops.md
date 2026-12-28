@@ -97,7 +97,9 @@ Existing reports can use links already captured. To capture additional simple na
 
 ## Check fields in a form
 
-SimuRepo follows uniquely named components inside the selected feature, including nested controls in shared files. New analyses recognise common dropdowns, date pickers, switches, registered inputs and form controllers. A simple submit handler can link a form to the next screen. A link does not prove that submission succeeded.
+SimuRepo follows uniquely named components inside the selected feature, including nested controls in shared files. New analyses recognise common dropdowns, date pickers, switches, registered inputs and form controllers. When a form repeats one control for a configuration list, the analyser can read literal labels from up to 256 rows in a local constant or a named constant imported directly by relative path. It also recognises labels attached to a wrapped control. Several fields can point to the same line because they share one template. Check them against the visible form. Runtime data, translated labels, indirect imports and larger lists may be missing.
+
+A simple submit handler can link a form to the next screen. A link does not prove that submission succeeded.
 
 - **Required** indicates a static rule. If a required field is missing from the suggestion, expand **Selected controls omitted** and insert it. If it was never selected, use **Revise selection** first.
 - **Conditional** means the control may only appear on one branch. Check when it appears before including it. **Optional** indicates an explicit false requirement. Without a rule, the requirement is unknown.
