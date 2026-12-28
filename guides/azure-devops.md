@@ -131,6 +131,18 @@ In **Review**, choose **Preview simulation** to try the current draft immediatel
 2. Compare the result with your learner outcome. **Back to editor** lets you revise your draft at any point.
 3. Choose **Return to review** or press Escape to close the simulation. Your edits remain in the open editor. Practice entries and progress are cleared.
 
+### Run a screen from a connected repository
+
+In the local Windows portal, a project Developer with write access can try supported React screens from the saved Azure commit. Use Docker Desktop with the prepared local runner. Only enable this for code you have reviewed and are authorised to run offline. The usual Code (Read) access is sufficient.
+
+1. In **Projects**, open the connection. With saved findings, choose **Enable repository preview** and **Download preview source**. For a new analysis, tick **Enable repository preview** before **Start analysis**. The download alone runs no repository code.
+2. Open feature discovery and review a journey. Choose **Preview simulation**, or **Start simulation** for a saved journey. If multiple linked components match, choose the intended file and export.
+3. Choose **Run repository screen**. SimuRepo builds the selected component and its local imports inside an offline container. You can reuse the download for other linked screens without preparing individual files.
+4. Use fictional data only. Press Enter or leave a text field to apply changes. Try the original buttons, checkboxes and drop-downs. Local navigation works when the component implements it. The screen cannot verify a live business outcome.
+5. **Restart screen** resets the browser. **End offline preview** returns to the simulation. Each session lasts up to ten minutes. **Clear preview source** releases the download early. Source stays in memory on the open project for up to one hour and is excluded from saved findings and report downloads.
+
+The automatic option supports exported JSX and TSX components that render on their own using React, React DOM, static relative imports and self-contained CSS. Each screen can use up to 300 files and 8 MiB. Third-party UI libraries, project aliases, required providers or props, remote data and sign-in can prevent a screen from running. SimuRepo does not install project packages or run project scripts. If a screen is unavailable, continue with the illustrative simulation or use a separately prepared exercise.
+
 ### Open a prepared offline screen
 
 In the Windows development portal, a journey with linked source references also offers **Open offline screen** inside **Preview simulation**. This requires Docker Desktop and a separately reviewed screen installed for your local runner. An Azure DevOps connection alone does not prepare a build.
