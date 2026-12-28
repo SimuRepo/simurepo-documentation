@@ -24,17 +24,14 @@ The organisation and scope limit what the PAT can access. It may still read othe
 
 In **Administration → Projects**, find the SimuRepo project that should receive the analysis and choose **Connect Azure DevOps**. The Azure DevOps project name may differ from the SimuRepo project name.
 
-For example, if the repository address is `https://dev.azure.com/example-team/Customer%20Portal/_git/WebApp`, enter the following values.
+For example, if the repository address is `https://dev.azure.com/example-team/Customer%20Portal/_git/WebApp`, follow these steps.
 
-| SimuRepo field | Example value |
-|---|---|
-| Organisation | `example-team` |
-| Azure DevOps project | `Customer Portal` |
-| Repository | `WebApp` |
+1. Enter `example-team` in **Organisation** and paste your PAT into **Personal access token**.
+2. Choose **Browse projects**. SimuRepo lists projects with enabled Git repositories your account can access.
+3. Select `Customer Portal` under **Azure DevOps project**, then `WebApp` under **Repository**. Changing projects clears the repository selection.
+4. Choose **Connect repository**.
 
-Use the displayed names, including spaces. Omit the URL prefix, `_git` and any branch or file path. Enter your PAT and choose **Connect repository**.
-
-Check the repository, default branch and commit shown under **Review the connection**. If any are wrong, choose **Disconnect** and correct the details. No source archive has been downloaded at this point.
+Check the repository, default branch and commit shown under **Review the connection**. If any are wrong, choose **Change repository** to return to the lists or **Disconnect** to change the organisation or PAT. No source archive has been downloaded at this point.
 
 ## Analyse and save the results
 
@@ -47,7 +44,7 @@ SimuRepo keeps the PAT in memory for this connection and clears it after analysi
 ## Troubleshoot the connection
 
 - **Token creation is unavailable.** Ask your Azure DevOps administrator whether your organisation permits a short-lived PAT with Code (Read).
-- **Connection failed.** Recheck the three names, organisation, expiry and Code (Read) scope. Confirm the token owner can open the repository. If the token expired or was revoked, create a replacement with the same minimal scope.
+- **Connection failed.** Recheck the organisation, PAT expiry and Code (Read) scope. Confirm the token owner can open the repository. If the token expired or was revoked, create a replacement with the same minimal scope.
 - **No default branch or commit.** Ask the repository owner to confirm the repository has a commit and a default branch.
 - **Connection succeeded but analysis failed.** Check for supported source files. The local connector accepts archives up to 64 MiB compressed and 192 MiB expanded, with up to 8,000 selected files totalling 48 MiB. It skips individual files over 2 MiB. Extra PAT permissions will not change these limits.
 
