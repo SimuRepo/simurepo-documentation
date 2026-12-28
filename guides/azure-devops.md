@@ -53,14 +53,16 @@ Open **Projects** in the application workspace and select the connected project.
 
 Choose **Analyse repository** or **Refresh analysis**. If you also administer this tenant and a PAT is saved, the backend uses it for the connected commit. You can choose **Use a different PAT once**. Other developers must enter their own **Code (Read)** PAT for this download. Choose **Start analysis** to download a ZIP of the displayed commit to the local API. Your browser analyses selected JavaScript and TypeScript files and the root `package.json`. This step does not install dependencies, run the application, send source to an AI service or publish a lesson.
 
-Review the detected dependencies, modules, routes, forms and tests. Expand **Review source references** to inspect the relative file paths, line numbers, short screen labels, field names, test descriptions and API paths. The analyser recognises supported static React and TypeScript patterns. Computed routes and dynamically generated labels may be missing. Large reports may show a sample of up to 2,400 references.
+Review the detected dependencies, modules, routes, forms and tests. Expand **Review source references** to inspect the relative file paths, line numbers, short screen labels, field names, test descriptions and API paths. The analyser recognises supported static React and TypeScript patterns. Computed routes and dynamically generated labels may be missing. New analyses keep every supported reference from the files inspected. Search large lists and move through them 40 at a time. Older sampled reports keep their original references until you refresh.
+
+Choose **Preview feature discovery** to inspect the new suggestions and download a journey before saving anything. **Download existing journeys before replacing findings. Saving a replacement clears the previous drafts.** If a report exceeds the 13 MiB storage limit after encoding, you can still preview it locally and download a copy.
 
 Check that your organisation permits sharing these details with project developers and administrators before saving. Do not save sensitive labels or enter customer data in a draft. Choose **Save findings** to keep the summary with the project. Choose **Download report** to keep a JSON copy. Store it securely because it includes organisation, project, repository and module names.
 
 ## Import a downloaded report
 
 1. Open the connected project under **Projects** in the workspace.
-2. Under **Import report**, choose the downloaded `repository-analysis.json` file (up to 4 MB).
+2. Under **Import report**, choose the downloaded `repository-analysis.json` file (up to 32 MiB).
 3. The repository, branch and commit must match the saved connection. SimuRepo also checks the organisation and Azure project when included in the file. Verify these yourself for older downloads.
 4. Review the findings and choose **Save findings**. Replacing findings clears saved journey drafts. Download copies before confirming.
 
@@ -78,8 +80,10 @@ To check for a newer commit, open **Administration**, **Projects**, **Manage con
 
 1. In workspace Projects, open a saved report and choose **Continue to feature discovery**. No PAT is required.
 2. Search for an area. SimuRepo groups matching folder names across apps, packages and libraries. Select **Include supporting modules** to see shared code and other modules that might lack user screens.
-3. Choose an area. Expand the source references to check each proposed task against the saved commit. Medium confidence means a test and a control share wording. Low confidence means the task relies on a single reference. Nearby fields and calls provide context. Neither rating verifies the actual sequence of clicks or guarantees a successful outcome.
-4. Edit the journey title, ordered steps and learner outcome. Use synthetic examples. Choose **Download journey** to keep a text copy before closing discovery.
+3. Choose an area. Expand the source references to check each proposed task against the saved commit. Use **Find a suggestion** to search by task, scenario, role or confidence when several suggestions are available. Check the file and line links for the starting screen, actions and final assertion. Review success, rejection, validation and access denied separately. Role and permission hints describe source clues only. Verify them with an authorised user.
+   - **Medium confidence** means the analyser matched an ordered test to controls and found a final visible assertion. It can follow static route declarations, component names and internal links across files in the feature.
+   - **Low confidence** covers isolated controls, unresolved steps, ambiguous matches and missing outcomes. A shared word in a test title cannot confirm a workflow. Branches, custom helpers and dynamic navigation may leave gaps. Check the order and result in the actual app before recording.
+4. Edit the journey title, ordered steps and learner outcome. Drafts hold up to 12 steps and 64 references. Split longer tasks into smaller journeys and check any omitted evidence in the feature list. Use synthetic examples. Choose **Download journey** to keep a text copy before closing discovery.
 5. In workspace Projects, users who also have permission to create requests can choose **Prepare training request**. Review the prefilled title, outcome and project, then choose an audience, deadline and reviewer. Only **Submit request** creates the request.
 
 ## Save and rehearse a journey
