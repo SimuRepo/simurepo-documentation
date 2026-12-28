@@ -2,12 +2,12 @@
 
 **Required PAT permission: Code → Read** (`vso.code`). Select only this scope. Leave write, manage, full access and all other scopes unselected.
 
-Use this guide to connect an Azure Repos Git repository in **Azure DevOps Services (ADO)** at `dev.azure.com`. The connector is available to SimuRepo global administrators in the local setup portal. It does not support self-hosted Azure DevOps Server.
+Use this guide to connect an Azure Repos Git repository in **Azure DevOps Services (ADO)** at `dev.azure.com`. The connector is available to global and tenant administrators in the local setup portal. It does not support self-hosted Azure DevOps Server.
 
 ## Before you start
 
 - In Azure DevOps, check that you can open the repository and read files on the branch you intend to analyse. A personal access token (PAT) can only use permissions your account already has.
-- In SimuRepo, sign in with Microsoft and open **Administration**. For a new installation, choose **Continue setup** to create a tenant, workspace and project in order. Review and confirm each change. If the project already exists, open **Projects**.
+- In SimuRepo, sign in with Microsoft and open **Administration**. For a new installation, a global administrator must choose **Continue setup** to create a tenant, workspace and project in order. Review and confirm each change. If the project already exists, open **Projects**.
 - Check that your organisation permits local analysis of this repository. Connecting checks metadata. Analysis downloads a snapshot only when you request it.
 
 ## Create a read-only PAT
@@ -43,7 +43,7 @@ These controls leave Azure DevOps unchanged. Saving a preference requires no add
 
 ## Save a connection
 
-Choose **Save connection** to keep the organisation, Azure project, repository, branch and commit in the local SimuRepo database. This completes repository setup in Administration. Choose **Open project** if you also have developer access, or hand over to an assigned developer. To grant access, use **Memberships** to assign the Developer role and this project. Saving a snapshot leaves your default branch preference unchanged.
+Choose **Save connection** to keep the organisation, Azure project, repository, branch and commit in the local SimuRepo database. When a tenant administrator saves a connection, the local backend also encrypts the PAT for that project. A global administrator without this tenant grant can save connection details only. This completes repository setup in Administration. Choose **Open project** if you also have developer access, or hand over to an assigned developer. To grant access, use **Memberships** to assign the Developer role and this project. Saving a snapshot leaves your default branch preference unchanged.
 
 Each SimuRepo project has one saved connection. Replacing it also clears its saved findings and journey drafts. Download the report and each journey you want to keep before confirming replacement.
 
@@ -51,7 +51,7 @@ Each SimuRepo project has one saved connection. Replacing it also clears its sav
 
 Open **Projects** in the application workspace and select the connected project. Analysis and import require an assigned developer with `jobs.write`. An administrator who also does this work needs the same workspace access.
 
-Choose **Analyse repository** or **Refresh analysis**. Enter your own **Code (Read)** PAT and choose **Start analysis** to download a ZIP of the displayed commit to the local API. Your browser analyses selected JavaScript and TypeScript files and the root `package.json`. This step does not install dependencies, run the application, send source to an AI service or publish a lesson.
+Choose **Analyse repository** or **Refresh analysis**. If you also administer this tenant and a PAT is saved, the backend uses it for the connected commit. You can choose **Use a different PAT once**. Other developers must enter their own **Code (Read)** PAT for this download. Choose **Start analysis** to download a ZIP of the displayed commit to the local API. Your browser analyses selected JavaScript and TypeScript files and the root `package.json`. This step does not install dependencies, run the application, send source to an AI service or publish a lesson.
 
 Review the detected dependencies, modules, routes, forms and tests. Expand **Review source references** to inspect the relative file paths, line numbers, short screen labels, field names, test descriptions and API paths. The analyser recognises supported static React and TypeScript patterns. Computed routes and dynamically generated labels may be missing. Large reports may show a sample of up to 2,400 references.
 
@@ -91,9 +91,15 @@ Older reports have counts only. You can edit a manual template or use **Refresh 
 3. Compare the steps with the learner outcome. Choose **Revise steps** to correct the draft or **Yes** to finish. This is a local practice walkthrough. It never executes the original app, calls its services or creates a recording.
 4. Reopen the same area and choose **Rehearse** beside a saved journey to practise it again. The draft persists, while practice progress is temporary. **Edit journey** lets you make another version.
 
-## PAT lifetime
+## Manage a saved PAT
 
-SimuRepo keeps the PAT in memory for this connection and clears it when you save the connection, on disconnect or when you leave the connection screen. To reconnect, enter a PAT again. Disconnecting does not revoke the token in Azure DevOps. When you finish, or immediately if the token is exposed, open **User settings → Personal access tokens**, select the token and choose **Revoke**.
+1. As an administrator of this tenant, open **Administration**, then **Projects** and **Manage connection**.
+2. For an existing connection, choose **Add PAT** or **Replace PAT**. Enter a short-lived **Code (Read)** PAT and choose **Save PAT**. SimuRepo checks Azure access on the next manual analysis. Updating only the PAT preserves findings and saved journeys.
+3. Choose **Remove saved PAT** to delete the stored credential. To invalidate it at Azure DevOps, open **User settings**, then **Personal access tokens**, select the token and choose **Revoke**. Revoke exposed tokens immediately.
+
+Only assigned tenant administrators can save, replace, remove or reuse the protected token. The application never displays a saved value. Every administrator of the same tenant who also has the required project access can use it for manual analysis. Revoke a departing administrator's grant and rotate their token. Browsing other repositories or changing the connection requires entering a PAT again.
+
+The local Windows backend uses Windows Data Protection (DPAPI) under the account running the API. Protection is bound to this project and snapshot. Keep the Windows account and database backups secure. Changing the Windows account or machine may require replacing the PAT. This local facility is intended for a trusted development PC.
 
 ## Troubleshoot the connection
 

@@ -1,14 +1,25 @@
 # Manage access
 
-This guide is for authorised platform administrators. The person needs an existing Microsoft account in the configured organisation. Adding a membership grants access to SimuRepo.
+This guide is for global and tenant administrators. The person needs an existing Microsoft account in the configured organisation. Adding a membership grants access to SimuRepo.
 
 For repository setup and personal access token permissions, see [Connect Azure DevOps](azure-devops.md).
+
+## Choose the right administrator
+
+| Role | Responsibilities |
+| --- | --- |
+| Global administrator | SimuRepo staff manage tenants, workspaces, projects and administrator grants. New global grants require an enabled Microsoft member account with a sign-in name ending in `@simurepo.com`. |
+| Tenant administrator | Manage memberships, project access, training grants, repository connections and encrypted PATs for assigned tenants. Review administrative changes for those tenants. |
+
+As a global administrator, open **Administration → Administrators → Grant tenant administrator**. Choose the tenant and enter the verified Microsoft object ID, or select **Use my account** to assign yourself. Choose **Review change**, verify both values and confirm. To remove the grant, choose **Revoke tenant access** for the relevant tenant. Only global administrators can appoint or revoke administrators.
+
+The two grants are independent. A global administrator who needs to manage a saved PAT also needs a tenant administrator grant for that tenant. Assign a Developer membership and the project separately for analysis. Sign in again to refresh navigation after an access change.
 
 ## Add a colleague
 
 1. Open **Administration → Memberships → Add membership**.
 2. Check the tenant and workspace, even if they were preselected.
-3. Enter the colleague’s Microsoft email and choose **Find user**. Verify the returned sign-in address and display name. If more than one account matches, stop and confirm the intended identity.
+3. As a tenant administrator, enter the verified Microsoft object ID and display name. Ask the identity owner for the object ID in the configured Microsoft directory. Global administrators can also use **Find user** with the Microsoft email and verify the sign-in address. This links an existing account and never creates or invites a Microsoft user.
 4. Select only the required workspace roles and projects. For a learner, add the exact project, release and audience associated with the published lesson.
 5. Choose **Review change**. Check the person and every grant, then choose **Confirm change**. Check **Audit history** and ask the colleague to retry access.
 
@@ -22,6 +33,6 @@ Platform access is managed separately under **Administrators**. Removing a works
 
 ## Check what happened
 
-**Activity** shows recent training events. “Project unavailable” means the event has no project information. **Audit history** shows recent administrative changes. If saving is interrupted or another administrator made an edit, refresh and inspect the history before resubmitting.
+Global administrators can use **Activity** to review recent training events. “Project unavailable” means the event has no project information. **Audit history** shows recent administrative changes. If saving is interrupted or another administrator made an edit, refresh and inspect the history before resubmitting.
 
 [Role guide](access.md) · [Return to the help centre](../README.md)

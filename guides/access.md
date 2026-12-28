@@ -27,8 +27,9 @@ If you still cannot enter, send your administrator the workspace name and the su
 | Approver | Review assigned versions and record a decision |
 | Publisher | Release approved versions and withdraw publications |
 | Learner | Watch current releases for an authorised audience |
-| Platform administrator | Manage organisations, workspaces and access |
+| Global administrator | SimuRepo staff manage tenants and delegate administration |
+| Tenant administrator | Manage users, project access and repository credentials within assigned tenants |
 
-One person may hold several roles. The available actions also depend on the project, assignment and current state of the lesson. A platform administrator needs a separate workspace grant to perform training work.
+One person may hold several roles. The available actions also depend on the project, assignment and current state of the lesson. An administrator needs a separate workspace grant to perform training work.
 
 [Return to the help centre](../README.md)
