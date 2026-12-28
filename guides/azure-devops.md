@@ -35,7 +35,7 @@ For example, if the repository address is `https://dev.azure.com/example-team/Cu
 
 Under **Review the connection**, check the repository. Use **Change repository** to return to the lists or **Disconnect** to change the organisation or PAT.
 
-- Select **Branch to analyse** for a one-time choice. Check the displayed commit before analysing.
+- Select the **Repository branch**. Check the displayed commit before saving.
 - Choose **Set as SimuRepo default** to remember that branch for everyone using this repository in this SimuRepo project. On the next connection, SimuRepo selects the saved branch and looks up its latest commit.
 - Choose **Follow Azure DevOps default** to remove the saved preference and use the repository's default again.
 
@@ -43,24 +43,26 @@ These controls leave Azure DevOps unchanged. Saving a preference requires no add
 
 ## Save a connection
 
-Choose **Save connection** to keep the organisation, Azure project, repository, branch and commit in the local SimuRepo database. This is optional. You can also save the connection with your findings after analysis. Saving a snapshot leaves your default branch preference unchanged.
+Choose **Save connection** to keep the organisation, Azure project, repository, branch and commit in the local SimuRepo database. This completes repository setup in Administration. Choose **Open project** if you also have developer access, or hand over to an assigned developer. To grant access, use **Memberships** to assign the Developer role and this project. Saving a snapshot leaves your default branch preference unchanged.
 
 Each SimuRepo project has one saved connection. Replacing it also clears its saved findings and journey drafts. Download the report and each journey you want to keep before confirming replacement.
 
 ## Analyse and save the results
 
-Choose **Analyse repository** to download a ZIP of the displayed commit to the local API. Your browser analyses selected JavaScript and TypeScript files and the root `package.json`. This step does not install dependencies, run the application, send source to an AI service or publish a lesson.
+Open **Projects** in the application workspace and select the connected project. Analysis and import require an assigned developer with `jobs.write`. An administrator who also does this work needs the same workspace access.
+
+Choose **Analyse repository** or **Refresh analysis**. Enter your own **Code (Read)** PAT and choose **Start analysis** to download a ZIP of the displayed commit to the local API. Your browser analyses selected JavaScript and TypeScript files and the root `package.json`. This step does not install dependencies, run the application, send source to an AI service or publish a lesson.
 
 Review the detected dependencies, modules, routes, forms and tests. Expand **Review source references** to inspect the relative file paths, line numbers, short screen labels, field names, test descriptions and API paths. The analyser recognises supported static React and TypeScript patterns. Computed routes and dynamically generated labels may be missing. Large reports may show a sample of up to 2,400 references.
 
-Check that your organisation permits sharing these details with project developers and administrators before saving. Do not save sensitive labels or enter customer data in a draft. Choose **Save connection and findings** to keep the summary with the project. Choose **Download report** to keep a JSON copy. Store it securely because it includes organisation, project, repository and module names.
+Check that your organisation permits sharing these details with project developers and administrators before saving. Do not save sensitive labels or enter customer data in a draft. Choose **Save findings** to keep the summary with the project. Choose **Download report** to keep a JSON copy. Store it securely because it includes organisation, project, repository and module names.
 
 ## Import a downloaded report
 
-1. Open **Projects** in Administration. Choose **Connect Azure DevOps** for a new connection, **Manage connection** for a saved connection without findings or **View repository** for a saved report.
+1. Open the connected project under **Projects** in the workspace.
 2. Under **Import report**, choose the downloaded `repository-analysis.json` file (up to 4 MB).
-3. Check the repository, branch and commit. For older reports, enter the **Organisation** and **Azure DevOps project** names.
-4. Review the findings and choose **Import and save connection**. Confirm replacement if a connection already exists.
+3. The repository, branch and commit must match the saved connection. SimuRepo also checks the organisation and Azure project when included in the file. Verify these yourself for older downloads.
+4. Review the findings and choose **Save findings**. Replacing findings clears saved journey drafts. Download copies before confirming.
 
 Import works without Azure access. SimuRepo checks the report format and counts. It cannot verify a downloaded report against Azure DevOps. Use reports from a trusted source.
 
@@ -70,11 +72,11 @@ In the workspace, developers assigned to the project with `jobs.read` or `jobs.w
 
 **Recording unavailable** refers to the recording setup. Recording requires an approved source, a registered release and a compatible runner. An imported report or saved connection alone cannot start a recording.
 
-In Administration, choose **View repository** and expand **View saved findings**. Viewing stored summaries does not require a PAT. To reconnect, choose **Update connection**, paste a fresh PAT and choose **Browse projects**. If the saved repository is accessible, it is preselected. Choose **Connect repository** and check the current branch and commit before analysing.
+To change the saved commit, an administrator can use **Manage connection** and **Update connection** in Administration. Enter a fresh PAT and choose **Browse projects**. Check the preselected repository, connect and confirm the new commit before saving.
 
 ## Discover training opportunities
 
-1. In Administration or workspace Projects, open a saved report and choose **Continue to feature discovery**. No PAT is required.
+1. In workspace Projects, open a saved report and choose **Continue to feature discovery**. No PAT is required.
 2. Search for an area. SimuRepo groups matching folder names across apps, packages and libraries. Select **Include supporting modules** to see shared code and other modules that might lack user screens.
 3. Choose an area. Expand the source references to check each proposed task against the saved commit. Medium confidence means a test and a control share wording. Low confidence means the task relies on a single reference. Nearby fields and calls provide context. Neither rating verifies the actual sequence of clicks or guarantees a successful outcome.
 4. Edit the journey title, ordered steps and learner outcome. Use synthetic examples. Choose **Download journey** to keep a text copy before closing discovery.
@@ -82,16 +84,16 @@ In Administration, choose **View repository** and expand **View saved findings**
 
 ## Save and rehearse a journey
 
-Older reports have counts only. You can edit a manual template or use **Refresh analysis** in Administration, check the branch, analyse again and save the new report for source references. A fresh analysis uses the selected branch head, which may have changed since the previous report.
+Older reports have counts only. You can edit a manual template or use **Refresh analysis** in workspace Projects. Refresh uses the saved commit even when the branch has moved. Review and save the new findings to enable source references.
 
-1. As an administrator or assigned developer with `jobs.write`, choose **Save journey and continue to simulation**. This saves a new draft attached to the report. Each report supports 100 drafts with up to 12 steps each.
+1. As an assigned developer with `jobs.write`, choose **Save journey and continue to simulation**. This saves a new draft attached to the report. Each report supports 100 drafts with up to 12 steps each.
 2. Choose **Start simulation**. Walk through the proposed steps. When prompted, review the synthetic field values and simulate the suggested action.
 3. Compare the steps with the learner outcome. Choose **Revise steps** to correct the draft or **Yes** to finish. This is a local practice walkthrough. It never executes the original app, calls its services or creates a recording.
 4. Reopen the same area and choose **Rehearse** beside a saved journey to practise it again. The draft persists, while practice progress is temporary. **Edit journey** lets you make another version.
 
 ## PAT lifetime
 
-SimuRepo keeps the PAT in memory for this connection and clears it after analysis, on disconnect or when you leave the connection screen. To reconnect, enter a PAT again. Disconnecting does not revoke the token in Azure DevOps. When you finish, or immediately if the token is exposed, open **User settings → Personal access tokens**, select the token and choose **Revoke**.
+SimuRepo keeps the PAT in memory for this connection and clears it when you save the connection, on disconnect or when you leave the connection screen. To reconnect, enter a PAT again. Disconnecting does not revoke the token in Azure DevOps. When you finish, or immediately if the token is exposed, open **User settings → Personal access tokens**, select the token and choose **Revoke**.
 
 ## Troubleshoot the connection
 
