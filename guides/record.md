@@ -2,6 +2,17 @@
 
 A request tells the author what to demonstrate. A recording starts only when someone with permission queues the job.
 
+## Try guided practice on a prepared computer
+
+If your organiser has installed the local practice runner, open **Start-Guided-Practice.bat** in its folder. This separate exercise uses the fictional Harbour Motor app. Only the guided controls respond. Your connected project and saved journeys stay unchanged.
+
+1. Choose **Broker**, then **View policies** and **Open policy**.
+2. Choose **Change vehicle**. Try **Submit amendment** with the field empty to see the required-field check.
+3. Select **Volvo XC60** and choose **Submit amendment**. Look for **Pending review**.
+4. Choose **Restart** to clear your attempt or **End practice** to close the session.
+
+The session lasts up to ten minutes. It saves no recording or progress. If the offline environment cannot start, ask your organiser to check Docker Desktop and the prepared practice image.
+
 ## Write a request
 
 Open **Training requests** and choose **New training request**. Start with the outcome a learner should be able to recognise.
