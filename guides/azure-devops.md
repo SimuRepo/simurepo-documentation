@@ -45,13 +45,15 @@ These controls leave Azure DevOps unchanged. Saving a preference requires no add
 
 Choose **Save connection** to keep the organisation, Azure project, repository, branch and commit in the local SimuRepo database. This is optional. You can also save the connection with your findings after analysis. Saving a snapshot leaves your default branch preference unchanged.
 
-Each SimuRepo project has one saved connection. Replacing it also replaces any saved findings. Download a copy first if you need the previous results.
+Each SimuRepo project has one saved connection. Replacing it also clears its saved findings and journey drafts. Download the report and each journey you want to keep before confirming replacement.
 
 ## Analyse and save the results
 
 Choose **Analyse repository** to download a ZIP of the displayed commit to the local API. Your browser analyses selected JavaScript and TypeScript files and the root `package.json`. This step does not install dependencies, run the application, send source to an AI service or publish a lesson.
 
-Review the detected dependencies, modules, routes, forms and tests. Computed paths may need manual review. Choose **Save connection and findings** to keep the summary with the project. Choose **Download report** to keep a JSON copy. Store it securely because it includes organisation, project, repository and module names.
+Review the detected dependencies, modules, routes, forms and tests. Expand **Review source references** to inspect the relative file paths, line numbers, short screen labels, field names, test descriptions and API paths. The analyser recognises supported static React and TypeScript patterns. Computed routes and dynamically generated labels may be missing. Large reports may show a sample of up to 2,400 references.
+
+Check that your organisation permits sharing these details with project developers and administrators before saving. Do not save sensitive labels or enter customer data in a draft. Choose **Save connection and findings** to keep the summary with the project. Choose **Download report** to keep a JSON copy. Store it securely because it includes organisation, project, repository and module names.
 
 ## Import a downloaded report
 
@@ -74,9 +76,18 @@ In Administration, choose **View repository** and expand **View saved findings**
 
 1. In Administration or workspace Projects, open a saved report and choose **Continue to feature discovery**. No PAT is required.
 2. Search for an area. SimuRepo groups matching folder names across apps, packages and libraries. Select **Include supporting modules** to see shared code and other modules that might lack user screens.
-3. Choose an area and check the underlying modules and counts. Route declarations suggest navigation tasks and detected forms suggest data entry. These are draft ideas. Verify actual steps in the application.
-4. Edit the journey title and learner outcome. Choose **Download journey** to keep a text copy before closing discovery.
+3. Choose an area. Expand the source references to check each proposed task against the saved commit. Medium confidence means a test and a control share wording. Low confidence means the task relies on a single reference. Nearby fields and calls provide context. Neither rating verifies the actual sequence of clicks or guarantees a successful outcome.
+4. Edit the journey title, ordered steps and learner outcome. Use synthetic examples. Choose **Download journey** to keep a text copy before closing discovery.
 5. In workspace Projects, users who also have permission to create requests can choose **Prepare training request**. Review the prefilled title, outcome and project, then choose an audience, deadline and reviewer. Only **Submit request** creates the request.
+
+## Save and rehearse a journey
+
+Older reports have counts only. You can edit a manual template or use **Refresh analysis** in Administration, check the branch, analyse again and save the new report for source references. A fresh analysis uses the selected branch head, which may have changed since the previous report.
+
+1. As an administrator or assigned developer with `jobs.write`, choose **Save journey and continue to simulation**. This saves a new draft attached to the report. Each report supports 100 drafts with up to 12 steps each.
+2. Choose **Start simulation**. Walk through the proposed steps. When prompted, review the synthetic field values and simulate the suggested action.
+3. Compare the steps with the learner outcome. Choose **Revise steps** to correct the draft or **Yes** to finish. This is a local practice walkthrough. It never executes the original app, calls its services or creates a recording.
+4. Reopen the same area and choose **Rehearse** beside a saved journey to practise it again. The draft persists, while practice progress is temporary. **Edit journey** lets you make another version.
 
 ## PAT lifetime
 
