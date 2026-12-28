@@ -89,14 +89,22 @@ To check for a newer commit, open **Administration**, **Projects**, **Manage con
 4. Edit the journey title, ordered steps and learner outcome. Drafts hold up to 12 steps and 64 references. Split longer tasks into smaller journeys and check any omitted evidence in the feature list. Use synthetic examples. Choose **Download journey** to keep a text copy before closing discovery.
 5. In workspace Projects, users who also have permission to create requests can choose **Prepare training request**. Review the prefilled title, outcome and project, then choose an audience, deadline and reviewer. Only **Submit request** creates the request.
 
+## Check the journey path
+
+Tasks with the same name in the same section share a card. Use **Journey path** to compare entry screens. **Ordered test** shows a sequence supported by a test. **Linked screens** follows explicit routes and can include required fields and a single forward action on the next screen. Tracing stops at ambiguous branches and repeated screens. Check optional fields, permissions and the visible result yourself.
+
+Existing reports can use links already captured. To capture additional simple named navigation handlers, preview a fresh analysis. Download your drafts before replacing findings because saving a replacement clears them.
+
 ## Draft with local AI
 
 In the Windows development portal, open a business task and choose **Draft with local AI**. You can try this in the analysis preview before replacing saved findings. A model must be installed on the computer running the portal. If it is unavailable, the manual editor still works.
 
-If **Journey form** appears, check the selected form or choose one. SimuRepo uses folder and file names to separate related forms. Only the chosen form, its matching test titles and recognised shared navigation are available. Switching forms resets your selection. Check that the suggested form matches the task you want to teach.
+If **Journey form** appears, check the selected form or choose one. SimuRepo uses folder and file names to separate related forms. Shared navigation outside the form starts unchecked unless linked by the selected route or test. Compare component names and line numbers when buttons have the same label. If a button belongs to an earlier screen, leave it unchecked. Switching forms resets your selection. Check that the suggested form matches the task you want to teach.
+
+If **Review linked steps** appears, the selected controls already have an order from the report. Choose it to review the steps without invoking the model, then go to step 4. Changing the controls can switch you back to local generation.
 
 1. Check **Final action**. If there is no suggested ending, choose an action you have verified in the application. Test helpers cannot supply the final action. If the ending is missing, use the manual editor. SimuRepo reserves the last step for the selected control. Changing it removes the previous ending from your selection. Select it again if you need it earlier in the journey.
-   - Start with the suggested controls or choose **Clear other controls** to keep only the ending. **Find a control** searches all eligible labels and groups for the task. Filtering keeps your selection. **Reset selection** restores the suggested controls and ending.
+   - Start with the suggested controls or choose **Clear other controls** to keep only the ending. **Find a control** searches eligible labels and component names for the task. Filtering keeps your selection. **Reset selection** restores the suggested controls and ending.
    - Select between 2 and 32 controls, including the final action. The initial selection has up to 12. Common exit actions such as Cancel and Retry are excluded. You can include up to ten test titles.
 2. Expand **Preview exact data for local AI**. Check the title, labels and optional test titles for sensitive information. Group numbers distinguish components without sending file names. Only use information your organisation allows you to process. The model receives no raw source files, PATs, form entries or draft edits.
 3. Choose **Generate locally**. The portal runs Qwen2.5 1.5B on its own computer. No cloud AI service is contacted. **Stop local AI** cancels the request. One draft runs at a time with a 90 second limit. The model suggests up to 11 preceding steps. SimuRepo keeps the first occurrence of each suggested control and appends your chosen ending.
