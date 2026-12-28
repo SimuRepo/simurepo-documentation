@@ -89,6 +89,16 @@ To check for a newer commit, open **Administration**, **Projects**, **Manage con
 4. Edit the journey title, ordered steps and learner outcome. Drafts hold up to 12 steps and 64 references. Split longer tasks into smaller journeys and check any omitted evidence in the feature list. Use synthetic examples. Choose **Download journey** to keep a text copy before closing discovery.
 5. In workspace Projects, users who also have permission to create requests can choose **Prepare training request**. Review the prefilled title, outcome and project, then choose an audience, deadline and reviewer. Only **Submit request** creates the request.
 
+## Draft with local AI
+
+In the Windows development portal, open a business task and choose **Draft with local AI**. You can try this in the analysis preview before replacing saved findings. A model must be installed on the computer running the portal. If it is unavailable, the manual editor still works.
+
+1. Select the controls for one path. Remove unrelated choices and check the option to include test titles. The list draws from the selected path and its task evidence. It includes up to eight screens, twelve fields, twelve actions and ten test titles. Common exit controls such as Cancel and Retry are excluded from this completion draft.
+2. Expand **Preview exact data for local AI**. Check the title, labels and optional test titles for sensitive information. Group numbers distinguish components without sending file names. Only use information your organisation allows you to process. The model receives no raw source files, PATs, form entries or draft edits.
+3. Choose **Generate locally**. The portal runs Qwen2.5 1.5B on its own computer. No cloud AI service is contacted. **Stop local AI** cancels the request. One draft runs at a time with a 90 second limit.
+4. Read each step and its source file and line. Expand **Selected controls omitted** to insert missing controls before the final action. Use **Up**, **Down** or **Exclude** to adjust earlier steps. To change the final action, revise the selection and generate again. References establish that controls exist in the report. They cannot establish which paths a user can actually complete. Only a matching successful test with the same sequence and controls can supply a suggested outcome. Verify the steps and outcome in the application.
+5. Choose **Revise selection** to try again, **Discard suggestion** to keep your edits, or **Use this draft** to replace the editor contents. Edit any missing steps. Saving and rehearsal remain separate choices. Nothing is published automatically.
+
 ## Save and rehearse a journey
 
 In **Projects**, open a connected project, choose **Continue to feature discovery** and select a feature. Review the proposed steps and outcome first. Keep the screen, field and button labels in your instructions so the simulator can match them to the saved references.
