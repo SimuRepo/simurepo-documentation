@@ -55,7 +55,7 @@ Review the detected dependencies, modules, routes, forms and tests. Computed pat
 
 ## Import a downloaded report
 
-1. Open **Administration ? Projects** and choose **Connect Azure DevOps** for the intended SimuRepo project.
+1. Open **Projects** in Administration. Choose **Connect Azure DevOps** for a new connection, **Manage connection** for a saved connection without findings or **View repository** for a saved report.
 2. Under **Import report**, choose the downloaded `repository-analysis.json` file (up to 4 MB).
 3. Check the repository, branch and commit. For older reports, enter the **Organisation** and **Azure DevOps project** names.
 4. Review the findings and choose **Import and save connection**. Confirm replacement if a connection already exists.
@@ -68,7 +68,17 @@ In the workspace, developers assigned to the project with `jobs.read` or `jobs.w
 
 **Recording unavailable** refers to the recording setup. Recording requires an approved source, a registered release and a compatible runner. An imported report or saved connection alone cannot start a recording.
 
-In Administration, open **Connect Azure DevOps** again and expand **View saved findings**. Viewing stored summaries does not require a PAT. To reconnect, paste a fresh PAT and choose **Browse projects**. If the saved repository is accessible, it is preselected. Choose **Connect repository** and check the current branch and commit before analysing.
+In Administration, choose **View repository** and expand **View saved findings**. Viewing stored summaries does not require a PAT. To reconnect, choose **Update connection**, paste a fresh PAT and choose **Browse projects**. If the saved repository is accessible, it is preselected. Choose **Connect repository** and check the current branch and commit before analysing.
+
+## Discover training opportunities
+
+1. In Administration or workspace Projects, open a saved report and choose **Continue to feature discovery**. No PAT is required.
+2. Search for an area. SimuRepo groups matching folder names across apps, packages and libraries. Select **Include supporting modules** to see shared code and other modules that might lack user screens.
+3. Choose an area and check the underlying modules and counts. Route declarations suggest navigation tasks and detected forms suggest data entry. These are draft ideas. Verify actual steps in the application.
+4. Edit the journey title and learner outcome. Choose **Download journey** to keep a text copy before closing discovery.
+5. In workspace Projects, users who also have permission to create requests can choose **Prepare training request**. Review the prefilled title, outcome and project, then choose an audience, deadline and reviewer. Only **Submit request** creates the request.
+
+## PAT lifetime
 
 SimuRepo keeps the PAT in memory for this connection and clears it after analysis, on disconnect or when you leave the connection screen. To reconnect, enter a PAT again. Disconnecting does not revoke the token in Azure DevOps. When you finish, or immediately if the token is exposed, open **User settings → Personal access tokens**, select the token and choose **Revoke**.
 
