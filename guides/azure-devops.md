@@ -64,7 +64,11 @@ Import works without Azure access. SimuRepo checks the report format and counts.
 
 ## Reopen the project
 
-Open **Connect Azure DevOps** again and expand **View saved findings**. Viewing stored summaries does not require a PAT. To reconnect, paste a fresh PAT and choose **Browse projects**. If the saved repository is accessible, it is preselected. Choose **Connect repository** and check the current branch and commit before analysing.
+In the workspace, developers assigned to the project with `jobs.read` or `jobs.write` can open **Projects**, select the project and expand **View findings** in the Azure DevOps section. The saved branch and commit describe the snapshot at the time it was saved. No PAT is needed to view or download it.
+
+**Recording unavailable** refers to the recording setup. Recording requires an approved source, a registered release and a compatible runner. An imported report or saved connection alone cannot start a recording.
+
+In Administration, open **Connect Azure DevOps** again and expand **View saved findings**. Viewing stored summaries does not require a PAT. To reconnect, paste a fresh PAT and choose **Browse projects**. If the saved repository is accessible, it is preselected. Choose **Connect repository** and check the current branch and commit before analysing.
 
 SimuRepo keeps the PAT in memory for this connection and clears it after analysis, on disconnect or when you leave the connection screen. To reconnect, enter a PAT again. Disconnecting does not revoke the token in Azure DevOps. When you finish, or immediately if the token is exposed, open **User settings → Personal access tokens**, select the token and choose **Revoke**.
 
