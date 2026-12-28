@@ -136,9 +136,10 @@ In **Review**, choose **Preview simulation** to try the current draft immediatel
 In the Windows development portal, a journey with linked source references also offers **Open offline screen** inside **Preview simulation**. This requires Docker Desktop and a separately reviewed screen installed for your local runner. An Azure DevOps connection alone does not prepare a build.
 
 1. Choose **Open offline screen** and select the matching local `.simurepo` file. Keep the file private. It authorises local access to the installed screen. Never paste a PAT here.
-2. Check the screen name and build identifier. A local source archive may differ from the connected Azure revision. Use fictional details only. Press Enter or leave a text field to apply your entry.
-3. Use the form controls to practise. The component runs in an offline browser. The surrounding application, service responses and final action may be simulated. A validation result does not confirm a real submission.
-4. Choose **Restart screen** for a fresh attempt or **End offline preview** to return to the draft. Sessions last up to ten minutes.
+2. Check the screen name and build identifier. A local source archive may differ from the connected Azure revision.
+3. Some exercises open on a dashboard. Follow the highlighted action and the instruction beside it. If asked to find a record, type the fictional example, press Enter to apply it, then choose **Search**. Select the training record to continue. Only the prepared route is interactive.
+4. Use fictional details on the form. Press Enter or leave a text field to apply your entry. When available, use **Back** to revisit the previous step. The application components run in an offline browser. Navigation, service responses and the final action may be simulated. A validation result does not confirm a real submission.
+5. Choose **Restart screen** to return to the starting screen with fresh data, or **End offline preview** to return to the draft. Sessions last up to ten minutes.
 
 If the screen cannot open, check Docker Desktop, the project, the linked source and the local file with your organiser. No live application is opened as a fallback.
 
