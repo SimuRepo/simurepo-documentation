@@ -141,7 +141,13 @@ In the local Windows portal, a project Developer with write access can try suppo
 4. Use fictional data only. Press Enter or leave a text field to apply changes. Try the original buttons, checkboxes and drop-downs. Local navigation works when the component implements it. The screen cannot verify a live business outcome.
 5. **Restart screen** resets the browser. **End offline preview** returns to the simulation. Each session lasts up to ten minutes. **Clear preview source** releases the download early. Source stays in memory on the open project for up to one hour and is excluded from saved findings and report downloads.
 
-The automatic option supports exported JSX and TSX components that render on their own using React, React DOM, static relative imports and self-contained CSS. Each screen can use up to 300 files and 8 MiB. Third-party UI libraries, project aliases, required providers or props, remote data and sign-in can prevent a screen from running. SimuRepo does not install project packages or run project scripts. If a screen is unavailable, continue with the illustrative simulation or use a separately prepared exercise.
+#### Check screen compatibility
+
+When you select a screen, SimuRepo checks its imports before enabling **Run repository screen**. A warning identifies the first unresolved import or incompatible package version. If the preview download predates an update, choose **Clear preview source**, then enable and download it again.
+
+- Exported JSX and TSX components can use React, React DOM, static relative imports and self-contained CSS. Root `tsconfig.base.json` and `tsconfig.json` can provide exact or wildcard workspace paths. Each screen can use up to 300 files and 8 MiB.
+- With the local React 18 UI image installed, SimuRepo checks supported versions from one root Yarn Classic or npm v2/v3 lockfile. The image supplies React and React DOM 18.3.1, Material UI 5.18.0, Emotion React 11.14.0, Emotion Styled 11.14.0 and React Hook Form 7.82.0. Detected form context hooks receive an empty practice form. The same image serves all compatible projects.
+- A successful import check cannot guarantee the component will render. Other libraries, custom providers, required props, remote data and sign-in can still prevent a screen from running. SimuRepo never installs project packages or runs project scripts. Choose another linked screen, continue with the illustrative simulation or use a separately prepared exercise.
 
 ### Open a prepared offline screen
 
