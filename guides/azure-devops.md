@@ -41,11 +41,30 @@ Under **Review the connection**, check the repository. Use **Change repository**
 
 These controls leave Azure DevOps unchanged. Saving a preference requires no additional PAT permissions and downloads no source files.
 
+## Save a connection
+
+Choose **Save connection** to keep the organisation, Azure project, repository, branch and commit in the local SimuRepo database. This is optional. You can also save the connection with your findings after analysis. Saving a snapshot leaves your default branch preference unchanged.
+
+Each SimuRepo project has one saved connection. Replacing it also replaces any saved findings. Download a copy first if you need the previous results.
+
 ## Analyse and save the results
 
 Choose **Analyse repository** to download a ZIP of the displayed commit to the local API. Your browser analyses selected JavaScript and TypeScript files and the root `package.json`. This step does not install dependencies, run the application, send source to an AI service or publish a lesson.
 
-Review the detected dependencies, modules, routes, forms and tests. Computed paths may need manual review. Choose **Download report** before leaving to keep the JSON summary. Store it securely because it includes repository and module names.
+Review the detected dependencies, modules, routes, forms and tests. Computed paths may need manual review. Choose **Save connection and findings** to keep the summary with the project. Choose **Download report** to keep a JSON copy. Store it securely because it includes organisation, project, repository and module names.
+
+## Import a downloaded report
+
+1. Open **Administration ? Projects** and choose **Connect Azure DevOps** for the intended SimuRepo project.
+2. Under **Import report**, choose the downloaded `repository-analysis.json` file (up to 4 MB).
+3. Check the repository, branch and commit. For older reports, enter the **Organisation** and **Azure DevOps project** names.
+4. Review the findings and choose **Import and save connection**. Confirm replacement if a connection already exists.
+
+Import works without Azure access. SimuRepo checks the report format and counts. It cannot verify a downloaded report against Azure DevOps. Use reports from a trusted source.
+
+## Reopen the project
+
+Open **Connect Azure DevOps** again and expand **View saved findings**. Viewing stored summaries does not require a PAT. To reconnect, paste a fresh PAT and choose **Browse projects**. If the saved repository is accessible, it is preselected. Choose **Connect repository** and check the current branch and commit before analysing.
 
 SimuRepo keeps the PAT in memory for this connection and clears it after analysis, on disconnect or when you leave the connection screen. To reconnect, enter a PAT again. Disconnecting does not revoke the token in Azure DevOps. When you finish, or immediately if the token is exposed, open **User settings → Personal access tokens**, select the token and choose **Revoke**.
 
