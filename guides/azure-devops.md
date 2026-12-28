@@ -72,7 +72,7 @@ In the workspace, developers assigned to the project with `jobs.read` or `jobs.w
 
 **Recording unavailable** refers to the recording setup. Recording requires an approved source, a registered release and a compatible runner. An imported report or saved connection alone cannot start a recording.
 
-To change the saved commit, an administrator can use **Manage connection** and **Update connection** in Administration. Enter a fresh PAT and choose **Browse projects**. Check the preselected repository, connect and confirm the new commit before saving.
+To check for a newer commit, open **Administration**, **Projects**, **Manage connection**, then **Update connection**. For a tenant administrator with a saved PAT, this loads branches and commits directly. No files are downloaded. Without a saved PAT, enter a Code (Read) PAT and choose **Browse projects**. Review the branch and commit before choosing **Save connection**. Replacing the snapshot clears findings and saved journeys. Choose **Cancel update** to keep the current snapshot.
 
 ## Discover training opportunities
 
@@ -102,7 +102,7 @@ New analyses can recognise text, email, number and date inputs, checkboxes, drop
 2. For an existing connection, choose **Add PAT** or **Replace PAT**. Enter a short-lived **Code (Read)** PAT and choose **Save PAT**. SimuRepo checks Azure access on the next manual analysis. Updating only the PAT preserves findings and saved journeys.
 3. Choose **Remove saved PAT** to delete the stored credential. To invalidate it at Azure DevOps, open **User settings**, then **Personal access tokens**, select the token and choose **Revoke**. Revoke exposed tokens immediately.
 
-Only assigned tenant administrators can save, replace, remove or reuse the protected token. The application never displays a saved value. Every administrator of the same tenant who also has the required project access can use it for manual analysis. Revoke a departing administrator's grant and rotate their token. Browsing other repositories or changing the connection requires entering a PAT again.
+Only assigned tenant administrators can save, replace, remove or reuse the protected token. The application never displays a saved value. Every administrator of the same tenant who also has the required project access can use it for manual analysis. Revoke a departing administrator's grant and rotate their token. Updating the same repository keeps the encrypted PAT. Choose **Change repository** and enter a PAT to browse a different repository.
 
 The local Windows backend uses Windows Data Protection (DPAPI) under the account running the API. Protection is bound to this project and snapshot. Keep the Windows account and database backups secure. Changing the Windows account or machine may require replacing the PAT. This local facility is intended for a trusted development PC.
 
