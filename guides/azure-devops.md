@@ -84,12 +84,17 @@ To change the saved commit, an administrator can use **Manage connection** and *
 
 ## Save and rehearse a journey
 
-Older reports have counts only. You can edit a manual template or use **Refresh analysis** in workspace Projects. Refresh uses the saved commit even when the branch has moved. Review and save the new findings to enable source references.
+In **Projects**, open a connected project, choose **Continue to feature discovery** and select a feature. Review the proposed steps and outcome first. Keep the screen, field and button labels in your instructions so the simulator can match them to the saved references.
 
-1. As an assigned developer with `jobs.write`, choose **Save journey and continue to simulation**. This saves a new draft attached to the report. Each report supports 100 drafts with up to 12 steps each.
-2. Choose **Start simulation**. Walk through the proposed steps. When prompted, review the synthetic field values and simulate the suggested action.
-3. Compare the steps with the learner outcome. Choose **Revise steps** to correct the draft or **Yes** to finish. This is a local practice walkthrough. It never executes the original app, calls its services or creates a recording.
-4. Reopen the same area and choose **Rehearse** beside a saved journey to practise it again. The draft persists, while practice progress is temporary. **Edit journey** lets you make another version.
+1. As an assigned developer with `jobs.write`, choose **Save journey and continue to simulation**. Each report supports 100 saved drafts with up to 12 steps each. For an existing draft, choose **Rehearse** beside its title.
+2. Choose **Start simulation**. Select the named screen where available. Expand **Source references** to see which files and lines informed the preview.
+3. Enter fictional values or choose **Fill sample data**. An asterisk marks required fields. Check the values before continuing. Use **Previous** to correct them.
+4. Select the simulated action. A saved test may supply a sample message. Compare the result with the learner outcome. Choose **Revise steps** to edit the journey or **Yes, finish practice** to confirm your assessment.
+5. Choose **Restart simulation** to clear practice values and begin again. Closing with the close button or Escape also clears progress. Only the saved journey remains.
+
+The preview reconstructs controls from saved references. The layout, sample options and responses are illustrative. Check the actual application before recording. Practice runs locally without executing repository code, contacting application services, saving your entries or creating a recording.
+
+New analyses can recognise text, email, number and date inputs, checkboxes, dropdowns and text areas. Older field references use text inputs. Reports with counts only and steps without matching controls use guided instructions. To capture new references, choose **Refresh analysis** and review the findings. **Download any journeys you want to keep before replacing a report.** Saving replacement findings clears its existing drafts.
 
 ## Manage a saved PAT
 
