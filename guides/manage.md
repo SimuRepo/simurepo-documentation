@@ -11,7 +11,13 @@ For repository setup and personal access token permissions, see [Connect Azure D
 | Global administrator | SimuRepo staff manage tenants, workspaces, projects and administrator grants. New global grants require an enabled Microsoft member account with a sign-in name ending in `@simurepo.com`. |
 | Tenant administrator | Manage memberships, project access, training grants, repository connections and encrypted PATs for assigned tenants. Review administrative changes for those tenants. |
 
-As a global administrator, open **Administration → Administrators → Grant tenant administrator**. Choose the tenant and enter the verified Microsoft object ID, or select **Use my account** to assign yourself. Choose **Review change**, verify both values and confirm. To remove the grant, choose **Revoke tenant access** for the relevant tenant. Only global administrators can appoint or revoke administrators.
+As a global administrator, open **Administration → Administrators → Grant tenant administrator**. Choose the tenant. For platform access, choose **Grant global administrator** instead.
+
+1. Enter the person's **Microsoft email** and choose **Find user**. Check the returned name and sign-in address. If several accounts match, use the exact sign-in address.
+2. Select **Review change** and verify the account and scope. Select **Confirm change** to grant access.
+3. To remove a tenant grant, choose **Revoke tenant access** for that tenant. To reinstate it, select **Restore tenant access** on the existing row.
+
+For your own tenant grant, you can choose **Use my account**. If the directory is unavailable, **Use object ID instead** accepts a verified Microsoft object ID. Only global administrators can appoint or revoke administrators.
 
 The two grants are independent. A global administrator who needs to manage a saved PAT also needs a tenant administrator grant for that tenant. Assign a Developer membership and the project separately for analysis. Sign in again to refresh navigation after an access change.
 
