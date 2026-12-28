@@ -14,6 +14,10 @@ Start with the last step that worked. This helps your organiser distinguish sign
 | The library is empty | Check publication status, project, release and audience with your organiser. |
 | Playback was interrupted | Reopen the current lesson from the library. If it has been withdrawn, contact the publisher. |
 
+## Azure DevOps connection issues
+
+Check [PAT permissions](azure-devops.md#create-a-read-only-pat) and [connection troubleshooting](azure-devops.md#troubleshoot-the-connection). Keep tokens out of support requests.
+
 ## Ask for help safely
 
 Send the following through your organisation’s approved support channel.

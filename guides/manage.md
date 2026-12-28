@@ -2,6 +2,8 @@
 
 This guide is for authorised platform administrators. The person needs an existing Microsoft account in the configured organisation. Adding a membership grants access to SimuRepo.
 
+For repository setup and personal access token permissions, see [Connect Azure DevOps](azure-devops.md).
+
 ## Add a colleague
 
 1. Open **Administration → Memberships → Add membership**.

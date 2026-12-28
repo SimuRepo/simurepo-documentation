@@ -2,14 +2,16 @@
 
 SimuRepo helps teams turn a software task into a training lesson. A recording shows what happened in a simulated example. A reviewer checks its accuracy before a publisher makes it available to learners.
 
-**Pilot guide · 27 December 2026**  
-Use the portal address and Microsoft account supplied by your pilot organiser. These guides describe the supported vehicle amendment example. Access depends on your workspace and role.
+**Pilot guide · 28 December 2026**
+
+Use the portal address and Microsoft account supplied by your pilot organiser. Administrators can connect Azure DevOps in the local setup portal. The lesson guides use the vehicle amendment example. Access depends on your workspace and role.
 
 ## Start with your task
 
 | I want to… | Guide |
 |---|---|
 | Sign in or switch to another account | [Access your workspace](guides/access.md) |
+| Connect an Azure DevOps repository or check PAT permissions | [Connect Azure DevOps](guides/azure-devops.md) |
 | Request a lesson or start a recording | [Request and record a lesson](guides/record.md) |
 | Check a draft, approve it or ask for changes | [Review a recording](guides/review.md) |
 | Release training or remove it from the library | [Publish and withdraw](guides/publish.md) |
