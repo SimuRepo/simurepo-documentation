@@ -123,6 +123,16 @@ Check **Final action**, then choose **Next to controls**. Use **Back to ending**
 4. Read each step. Expand the component name for its source file and line. Expand **Selected controls omitted** to insert missing controls before the final action. Use **Up**, **Down** or **Exclude** to adjust earlier steps. To change the ending, choose **Revise selection**, then **Back to ending**, update **Final action** and generate again. References establish that controls exist in the report. They cannot establish which paths a user can actually complete. Only a matching successful test with the same sequence and controls can supply a suggested outcome. Verify the steps and outcome in the application.
 5. Choose **Revise selection** to try again, **Discard suggestion** to keep your edits, or **Use this draft** to replace the editor contents. Edit any missing steps. Saving and rehearsal remain separate choices. Nothing is published automatically.
 
+## Preview a simulation before saving
+
+In **Review**, choose **Preview simulation** to try the current draft immediately. This works with a fresh analysis, an imported report or saved findings. You can rehearse without saving findings or creating a shared draft.
+
+1. Use fictional values or choose **Fill sample data**. Complete required fields to continue. Unmatched steps show instructions. The simulation checks basic field requirements and does not run the application's business rules.
+2. Compare the result with your learner outcome. **Back to editor** lets you revise your draft at any point.
+3. Choose **Return to review** or press Escape to close the simulation. Your edits remain in the open editor. Practice entries and progress are cleared.
+
+Download your journey before leaving feature discovery if you want to keep an unsaved copy. Saving replacement findings clears existing journey drafts.
+
 ## Save and rehearse a journey
 
 In **Projects**, open a connected project, choose **Continue to feature discovery** and select a feature and task. Choose **Next to editor**, check the steps and outcome, then choose **Next to review**. Keep the screen, field and button labels in your instructions so the simulator can match them to the saved references.
