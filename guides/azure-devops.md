@@ -57,6 +57,15 @@ On a local development installation, open **Projects** and select the connected 
 4. Expand **Review API calls**. Check the file and line for each call that needs review. For supported paths, choose an example object or list if the automatic response is unsuitable. These choices apply to this project, repository and commit in the current workspace until reload or sign-out.
 5. Return to the application, select a fictional role if prompted and choose **Test startup in Docker**. This sends linked files to the isolated local runner and returns a single image. Check it for errors, missing content and unexpected sign-in prompts. The test ends without recording. Rehearse the actual journey before relying on any screen.
 
+### Explore the application
+
+Expand the application entry and choose the fictional application role if one is required. **All detected modules (fictional)** simulates supported module flags in the linked source. Choose a single module or **Use the app default** to compare menus. This does not grant access to any real system. Role checks or server-side rules can still hide a screen.
+
+1. Choose **Open interactive preview**. It starts the application with recording off. The default **Observer** has read-only access to fictional data. To practise edits, select **Operator** under **Preview settings** before launching.
+2. Choose **Full screen** to enlarge the application. Click controls, use the arrow keys or choose **Tab**. Use **Fill focused field** for sample text and **Refresh view** after a delayed update. Choose **Exit full screen** to return.
+3. Check the runtime API counts. **Generated on demand** counts responses inferred as you navigate. **Unmapped** counts unsupported requests and **denied** counts access refusals. The counters track requests, so retries can increase them. Verify the screens that matter for the lesson.
+4. For a full application, choose **Use for rehearsal** to keep these settings temporarily, then **End preview**. Open the saved plan of your claimed training request in the same tab. Only the author starts a recording from rehearsal.
+
 The local React 18 profile checks package versions against the repository lockfile. It includes supported editors, tables, calendars, charts, drag-and-drop controls and mapping libraries. Remote tiles, embedded reports and hosted document services still require offline alternatives. The runner installs only its own pinned public packages with install scripts disabled. A repository cannot choose install commands.
 
 An application can link up to 4,096 files within 8 MiB. Supported assets include inline image data in CSS and small lookup tables of two- or three-letter uppercase codes. An unavailable image can appear as a placeholder. Missing configuration can use fictional values for recognised settings. Verify branding, permissions and business rules before recording.

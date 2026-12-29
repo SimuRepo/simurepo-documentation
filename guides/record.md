@@ -65,6 +65,12 @@ You need project Developer access as well as ownership, an approved Azure DevOps
 3. SimuRepo selects the host application and prepares the journey from the request, storyboard and linked files. Choose a fictional role if offered. **Operator** can edit example records and **Observer** can read them. If **Application role** appears, choose the role whose menu you want to demonstrate. This uses labels detected in the app and has no effect on real access. If **Fictional module access** appears, select the module whose membership you want to simulate. This is an offline example and changes no real account. Under **Start rehearsal at**, keep **Application home** or select a local section included in your journey. Choose **Launch rehearsal**.
 4. Try the menus and dialogs while the status says **Rehearsal / camera off**. Click inside the app. Use **Tab**, arrow keys and Enter for options. To fill a field, click it, choose a fictional value and press **Fill focused field**. Use **Refresh view** for delayed changes. **Reset application** starts fresh.
 
+### Reuse a project preview
+
+In **Projects**, open the interactive preview of a full application and choose **Use for rehearsal**, then **End preview**. From your claimed request, open the saved plan and choose **Rehearse application**. SimuRepo rechecks access and loads the same entry, application role, module selection, starting section and fictional data settings for the same revision. It starts a fresh application. Navigation and example edits are reset. Settings expire with the preview approval and are lost on reload or sign-out.
+
+Choose **Full screen** in rehearsal to keep recording controls visible while you navigate. Check the runtime counts before starting a take. Supported local reads can return fictional rows based on how the application uses the response. Missing data and blocked calls may still affect the result. The counters contain no request addresses or values. Choosing **Start recording** is always a separate step.
+
 ### Focus on one journey
 
 If a screen is missing or the wrong app opens, use **Advanced setup** to change **Application entry** or **Journey modules**. Choose **All modules** to check the complete application, or **Focus on this journey** to restore automatic module selection. Review the result before recording.
