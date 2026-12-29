@@ -30,6 +30,17 @@ Choose the project before the reviewer. Changing the project clears the previous
 
 Select **Submit request** once. When you see the confirmation, select **Open request**. If the page loses connection, check the list before creating another request.
 
+## Plan a video
+
+If you have author access, open **Training requests** and select a brief submitted by someone else. The assigned reviewer cannot edit the storyboard.
+
+1. Choose **Open storyboard** under **Video plan**. SimuRepo checks the project's saved journeys for the same title and expected outcome. If several match, expand each to compare the steps and choose one.
+2. Review the introduction, demonstration and outcome with **Next scene**. If you see **Brief only**, fill in the missing demonstration yourself. Check the steps against the application and use fictional examples.
+3. Edit **What to show** and **Caption draft** separately. Use **Move earlier**, **Move later**, **Add scene** or **Remove scene** to adjust the sequence.
+4. Choose **Download plan** before leaving or refreshing. Your JSON file contains the scenes and estimated reading times. Edits stay in this tab and are lost when you leave.
+
+Planning does not claim the request or start a recording. The captions are drafts. Their timings have not been measured against footage.
+
 ## Start a recording
 
 As an authorised author or developer, open the request and find **Generate recording**. Check the scenario and revision, then select **Queue job**. The pilot records the configured vehicle journey. Changing the request text alone does not create a new simulation.
