@@ -65,6 +65,16 @@ Select the application if more than one is available, choose a fictional role if
 
 If the host is blocked, review the import diagnostics. Individual remote modules and startup-only tests cannot substitute for the full host.
 
+### Run an AI walkthrough
+
+1. Open **Import frontend** or **Open full application**. Select the complete application and a fictional role. If you used import, wait for the initial AI review.
+2. Choose **Run AI walkthrough**. The runner starts the application in network-disabled Docker, discovers visible internal links and opens each destination in a fresh read-only browser context. It checks for rendering failures, common error screens and unsupported requests. It does not record video, submit forms or change the repository.
+3. Open **Walkthrough results**. A loaded screen can still have missing API responses. Repeated requests already reported on Home are counted separately from screen-specific issues. Redirects and excluded links can leave screens unchecked. **Cancel walkthrough** stops the run and leaves partial results.
+4. For eligible GET failures, local AI receives anonymous usage clues and the previous response shape. The runner tries each proposed change separately. It keeps a change only if a screen error clears or fewer requests are unmapped, and all observed screens using that response load on retest without additional missing or denied requests. Manual choices take priority. Under **Review API calls**, use **Skip generated response** to opt out.
+5. Choose **Start full application** to try retained changes. They stay in this tab for the current project, login and revision. They do not train the model or change the real API. Repeat the walkthrough for other roles. If a screen keeps displaying an earlier error after navigation, choose **Reset application**.
+
+Each run checks up to 48 destinations with up to 96 visits in total, including retests. It can propose changes to 12 eligible reads. The session ends after ten minutes. A walkthrough cannot verify every interaction, hidden control, embedded service or external destination. Review the specific workflow before recording.
+
 ### Explore the application
 
 Expand the application entry and choose the fictional application role if one is required. **All detected modules (fictional)** simulates supported module flags in the linked source. Choose a single module or **Use the app default** to compare menus. This does not grant access to any real system. Role checks or server-side rules can still hide a screen.
