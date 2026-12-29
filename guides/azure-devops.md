@@ -69,7 +69,7 @@ If the host is blocked, review the import diagnostics. Individual remote modules
 
 1. Open **Import frontend** or **Open full application**. Select the complete application and a fictional role. If you used import, wait for the initial AI review.
 2. Choose **Run AI walkthrough**. The runner starts the application in network-disabled Docker, discovers visible internal links and opens each destination in a fresh read-only browser context. It checks for rendering failures, common error screens and unsupported requests. It does not record video, submit forms or change the repository.
-3. Open **Walkthrough results**. A loaded screen can still have missing API responses. Repeated requests already reported on Home are counted separately from screen-specific issues. Redirects and excluded links can leave screens unchecked. **Cancel walkthrough** stops the run and leaves partial results.
+3. Open **Walkthrough results**. Look for the simulated chat, editor, map or report label beside each screen that used one. A loaded screen can still have missing API responses. Repeated requests already reported on Home are counted separately from screen-specific issues. Redirects and excluded links can leave screens unchecked. **Cancel walkthrough** stops the run and leaves partial results.
 4. For eligible GET failures, local AI receives anonymous usage clues and the previous response shape. The runner tries each proposed change separately. It keeps a change only if a screen error clears or fewer requests are unmapped, and all observed screens using that response load on retest without additional missing or denied requests. Manual choices take priority. Under **Review API calls**, use **Skip generated response** to opt out.
 5. Choose **Start full application** to try retained changes. They stay in this tab for the current project, login and revision. They do not train the model or change the real API. Repeat the walkthrough for other roles. If a screen keeps displaying an earlier error after navigation, choose **Reset application**.
 
@@ -84,9 +84,22 @@ Expand the application entry and choose the fictional application role if one is
 3. Check the runtime API counts. **Generated on demand** counts responses inferred as you navigate. **Unmapped** counts unsupported requests and **denied** counts access refusals. The counters track requests, so retries can increase them. Verify the screens that matter for the lesson.
 4. For a full application, choose **Use for rehearsal** to keep these settings temporarily, then **End preview**. Open the saved plan of your claimed training request in the same tab. Only the author starts a recording from rehearsal.
 
-The local React 18 profile checks package versions against the repository lockfile. It includes supported editors, tables, calendars, charts, drag-and-drop controls and mapping libraries. Remote tiles, embedded reports and hosted document services still require offline alternatives. The runner installs only its own pinned public packages with install scripts disabled. A repository cannot choose install commands.
+The local React 18 profile checks package versions against the repository lockfile. It includes supported editors, tables, calendars, charts, drag-and-drop controls and mapping libraries. The runner installs only its own pinned public packages with install scripts disabled. A repository cannot choose install commands.
 
-When you start a new preview, the offline runner can use linked TypeScript response types to generate fictional records for supported Axios GET requests. This includes nested lists, paginated results and some versioned API paths. End an existing preview and start a new one to pick up changes. Check each screen you plan to use. A populated list does not verify detail pages, edits, file downloads or separately hosted applications.
+End an existing preview and start a new one to pick up runner changes. For supported Axios requests, the runner reads the linked code to recognise lists, individual records, pagination and versioned API paths. It can supply a fictional profile, people for a picker, notification counts and a read-only app availability check. The availability check uses an isolated address and accepts only the expected query fields. It cannot update an account or grant access.
+
+### Recognise offline simulations
+
+Some screens use services that normally run outside the application. In a full application preview, look for these labels before planning a recording.
+
+| Label | What you can practise |
+| --- | --- |
+| **Offline chat simulation** | Choose a preset question and see a fictional response. No message is sent. |
+| **Offline practice editor** | Insert example text, edit it and try supported template variables. The preview cannot upload, save or download a real document. |
+| **Offline map simulation** | Zoom and select a point on fictional streets. The map uses no live tiles or device location. |
+| **Offline report simulation** | Switch between example figures. The chart has no connection to a reporting service. |
+
+These substitutes cover recognised React chat frames, the ONLYOFFICE React editor, React Map GL with Mapbox and Power BI React embeds. A visible unsupported frame displays **External content unavailable offline** and the walkthrough flags that screen. Check the controls you need before recording, even if the walkthrough reports zero unmapped requests.
 
 An application can link up to 4,096 files within 8 MiB. Supported assets include inline image data in CSS and small lookup tables of two- or three-letter uppercase codes. An unavailable image can appear as a placeholder. Missing configuration can use fictional values for recognised settings. Verify branding, permissions and business rules before recording.
 
