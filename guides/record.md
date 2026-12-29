@@ -24,9 +24,9 @@ Open **Training requests** and choose **New training request**. Start with the o
 | Deadline | Choose a future date that allows time for review |
 | Expected outcome | The broker sees a referral. The underwriter accepts it. The broker returns and sees the amended vehicle. |
 | Project | Vehicle amendments |
-| Reviewer | An eligible colleague who can verify the business outcome |
+| Reviewer | Leave **Choose at submission** selected to decide later. |
 
-Choose the project before the reviewer. Changing the project clears the previous reviewer choice. If nobody is available, ask the administrator to check the reviewer’s project access.
+If you preselect an independent reviewer, they will receive the recording as soon as it finishes. Changing the project clears the selection. If nobody is available, ask the administrator to check the reviewer’s project access.
 
 Select **Submit request** once. When you see the confirmation, select **Open request**. If the page loses connection, check the list before creating another request.
 
@@ -35,7 +35,7 @@ Select **Submit request** once. When you see the confirmation, select **Open req
 Submitting a request puts it in the project's author queue. The requester can open it to see the current video author and progress. SimuRepo sends in-app notifications when someone claims the video, transfers it or hands a draft to the reviewer.
 
 1. As a project Author or Developer, open **Training requests**. Under **Author queue**, select **Available to claim**, choose a project if needed and press **Apply**.
-2. Open a request and check its audience, deadline and expected outcome. Choose **Claim video**. You can claim your own request if you have project Author or Developer access and someone else is the assigned reviewer.
+2. Open a request and check its audience, deadline and expected outcome. Choose **Claim video**. You can claim your own request with project Author or Developer access. If you previously selected yourself as reviewer and no draft exists, claiming clears that selection. You can keep the original request.
 3. Look for your name under **Video author**. If someone else claimed it first, choose **Refresh request**. Use **My videos** in the author queue to find your own work.
 
 If there is no eligible author, ask a tenant administrator to grant another colleague project access and an author role. If an author loses access, another eligible author can claim the request.
@@ -59,13 +59,21 @@ Claiming and planning do not start a recording. The captions are drafts. Their t
 
 As the current video author, open the request and find **Generate recording**. Check the scenario and revision, then select **Queue job**. The pilot records the configured vehicle journey. Changing the request text alone does not create a new simulation.
 
+## Submit a draft for review
+
+1. When a recording finishes, open the request and choose **Open draft to choose a reviewer**.
+2. Watch the video and check the captions. Open **Lesson editor and review notes**.
+3. Choose an **Independent reviewer** and press **Submit for review**. Until then, the recording stays out of the review queue.
+4. If no reviewer is available, ask a tenant administrator to grant a different colleague Approver access to the project. Reopen the draft after access is granted.
+
 ## Follow progress
 
 | Status | What to do |
 |---|---|
 | Queued | Wait for an available recorder. Contact the organiser if the queue stops moving. |
 | Running | Follow progress in **Generation jobs**. Avoid starting a second job for the same work. |
-| Succeeded | A draft exists. The assigned reviewer can check it when available. |
+| Succeeded | Open the recording to check the draft. |
+| Draft | Choose a reviewer and submit the recording when ready. |
 | Failed or cancelled | Check the explanation. Ask the organiser whether another attempt is appropriate. |
 
 A successful recording still needs an independent [review](review.md) and a separate [publication](publish.md).
