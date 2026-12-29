@@ -68,12 +68,24 @@ If the host is blocked, review the import diagnostics. Individual remote modules
 ### Run an AI walkthrough
 
 1. Open **Import frontend** or **Open full application**. Select the complete application and a fictional role. If you used import, wait for the initial AI review.
-2. Choose **Run AI walkthrough**. Playwright opens visible internal destinations in network-disabled Docker. It also selects modules and tabs, opens sample records and tries blank form fields with fictional values. Each check starts in a fresh browser session. The runner can repeat a short sequence, such as opening a module, selecting a row and opening its edit panel. It skips sensitive controls, leaves existing values alone and blocks form submission. The walkthrough does not record video.
-3. Open **Walkthrough results**. Screen checks, verified interactions and fields tried are counted separately. A verified interaction produced an observable change, such as a new panel or page. A skipped check can mean a redirect, a missing control or a click with no observable effect. Look for labels identifying simulated chat, editors, maps and reports. A loaded screen can still have missing API responses. Repeated requests already reported on Home are counted separately. **Cancel walkthrough** stops the run and keeps partial results.
-4. For eligible GET failures, local AI receives anonymous usage clues and the previous response shape. The runner tries each proposed change separately. For a request triggered by an interaction, it repeats the clicks and tries the fields again. A retry that loses the interaction or exercises fewer fields cannot pass. It keeps a change only if a screen error clears or fewer requests are unmapped, and all observed screens using that response load on retest without additional missing or denied requests. Manual choices take priority. Under **Review API calls**, use **Skip generated response** to opt out.
-5. Choose **Start full application** to try retained changes. They stay in this tab for the current project, login and revision. They do not train the model or change the real API. Repeat the walkthrough for other roles. If a screen keeps displaying an earlier error after navigation, choose **Reset application**.
+2. Choose **Run AI walkthrough**. Playwright explores the application in network-disabled Docker. It follows visible internal links, switches modules and tabs, opens records and tries blank fields with fictional values. Each check starts in a fresh browser session. Playwright repeats the steps needed to reach a control, including field changes that reveal more options. It skips sensitive controls, leaves existing values alone and blocks form submission. Recording stays off.
+3. Watch the queue grow as the walkthrough discovers more checks. It continues until the queue is empty or a safety limit stops it. **Cancel walkthrough** stops the run and keeps the results so far.
+4. Open **Walkthrough results** to see which interactions worked. For a long report, use **Show checks** to select **Needs review** or **Skipped**. Use **Next checks** and **Previous checks** to move through 50 results at a time.
+5. Choose **Start full application** to try the retained responses. They stay in this tab for the current project, login and revision. They do not train the model or change the real API. Repeat the walkthrough for other roles. If a screen keeps displaying an earlier error after navigation, choose **Reset application**.
 
-Each run samples up to 48 destinations and 16 interactions. An interaction can include up to three clicks. The runner tries up to six eligible fields per visit. A field can be counted again when the same form opens through another route. The session allows up to 96 visits including retests, 12 proposed read responses and ten minutes. Hidden controls, unsupported widgets, additional records and other roles can remain unchecked. Rehearse the specific workflow before recording.
+#### Read the results
+
+A **verified** interaction produced an observable change, such as a new panel or page. A **skipped** check can mean a redirect, a missing control or a click with no observable effect. **Popup blocked** means a control tried to open a new window. The walkthrough kept it closed. A loaded screen can still have missing API responses. Repeated requests already reported on Home are counted separately. A field can count more than once if different paths lead to the same form. Labels identify simulated chat, editors, PDF viewers, maps and reports.
+
+For eligible GET failures, local AI receives anonymous usage clues and the previous response shape. Playwright tests one change at a time by repeating the affected visits. It keeps a change only if an error clears or fewer requests are unmapped. Every affected check must still work, try at least as many fields and have no increase in missing or denied requests. If a fix reveals another screen, the walkthrough explores it and reviews new read failures. Manual choices take priority. Under **Review API calls**, use **Skip generated response** to opt out.
+
+#### Understand partial coverage
+
+The walkthrough checks what the selected role can reach through supported controls. Hidden screens, unsupported widgets, protected actions and other roles can remain unchecked. Rehearse the workflow you intend to record.
+
+- Each run allows up to 4,096 distinct checks, 4,096 retests and 12 retained response changes. Local AI can review up to 512 eligible GET endpoints. Exploration and retesting share a 40-minute budget.
+- A path can include up to 12 clicks. At each state the runner can collect up to 512 eligible links and 512 eligible controls. It tries up to 64 fields within ten seconds per form pass.
+- **Partial coverage** flags skipped or unfinished work. The report identifies time, queue, navigation, control, field or AI repair limits when reached.
 
 ### Explore the application
 
@@ -96,10 +108,11 @@ Some screens use services that normally run outside the application. In a full a
 | --- | --- |
 | **Offline chat simulation** | Choose a preset question and see a fictional response. No message is sent. |
 | **Offline practice editor** | Insert example text, edit it and try supported template variables. The preview cannot upload, save or download a real document. |
+| **Offline PDF simulation** | Open a fictional one-page document. The viewer does not read or display the original file. |
 | **Offline map simulation** | Zoom and select a point on fictional streets. The map uses no live tiles or device location. |
 | **Offline report simulation** | Switch between example figures. The chart has no connection to a reporting service. |
 
-These substitutes cover recognised React chat frames, the ONLYOFFICE React editor, React Map GL with Mapbox and Power BI React embeds. A visible unsupported frame displays **External content unavailable offline** and the walkthrough flags that screen. Check the controls you need before recording, even if the walkthrough reports zero unmapped requests.
+These substitutes cover recognised React chat frames, the ONLYOFFICE React editor, React PDF (`react-pdf`), React Map GL with Mapbox and Power BI React embeds. A visible unsupported frame displays **External content unavailable offline** and the walkthrough flags that screen. Check the controls you need before recording, even if the walkthrough reports zero unmapped requests.
 
 An application can link up to 4,096 files within 8 MiB. Supported assets include inline image data in CSS and small lookup tables of two- or three-letter uppercase codes. An unavailable image can appear as a placeholder. Missing configuration can use fictional values for recognised settings. Verify branding, permissions and business rules before recording.
 
