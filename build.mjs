@@ -4,7 +4,7 @@ import {marked} from 'marked'
 process.chdir(import.meta.dirname)
 let count=0
 
-const files=['README.md',...['access','azure-devops','record','review','publish','learn','manage','help'].map(k=>'guides/'+k+'.md')]
+const files=['README.md',...['access','azure-devops','github','record','review','publish','learn','manage','help'].map(k=>'guides/'+k+'.md')]
 const refs=[]
 function check(source){
   if(/docs[\\/]internal|simurepo-(back-end|infrastructure|runner|front-end)|localhost|127\.0\.0\.1|[A-Z]:\\|client[_-]?secret|private key|bearer\s+\S+|\.tfstate|mermaid|SIM-\d+|[a-f0-9]{40}/i.test(source))
