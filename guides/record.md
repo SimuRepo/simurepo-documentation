@@ -35,7 +35,7 @@ Select **Submit request** once. When you see the confirmation, select **Open req
 Submitting a request puts it in the project's author queue. The requester can open it to see the current video author and progress. SimuRepo sends in-app notifications when someone claims the video, transfers it or hands a draft to the reviewer.
 
 1. As a project Author or Developer, open **Training requests**. Under **Author queue**, select **Available to claim**, choose a project if needed and press **Apply**.
-2. Open a request and check its audience, deadline and expected outcome. Choose **Claim video**. The requester and assigned reviewer cannot claim it.
+2. Open a request and check its audience, deadline and expected outcome. Choose **Claim video**. You can claim your own request if you have project Author or Developer access and someone else is the assigned reviewer.
 3. Look for your name under **Video author**. If someone else claimed it first, choose **Refresh request**. Use **My videos** in the author queue to find your own work.
 
 If there is no eligible author, ask a tenant administrator to grant another colleague project access and an author role. If an author loses access, another eligible author can claim the request.
