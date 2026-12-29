@@ -76,6 +76,8 @@ Expand the application entry and choose the fictional application role if one is
 
 The local React 18 profile checks package versions against the repository lockfile. It includes supported editors, tables, calendars, charts, drag-and-drop controls and mapping libraries. Remote tiles, embedded reports and hosted document services still require offline alternatives. The runner installs only its own pinned public packages with install scripts disabled. A repository cannot choose install commands.
 
+When you start a new preview, the offline runner can use linked TypeScript response types to generate fictional records for supported Axios GET requests. This includes nested lists, paginated results and some versioned API paths. End an existing preview and start a new one to pick up changes. Check each screen you plan to use. A populated list does not verify detail pages, edits, file downloads or separately hosted applications.
+
 An application can link up to 4,096 files within 8 MiB. Supported assets include inline image data in CSS and small lookup tables of two- or three-letter uppercase codes. An unavailable image can appear as a placeholder. Missing configuration can use fictional values for recognised settings. Verify branding, permissions and business rules before recording.
 
 A successful startup only verifies that a frame was returned. Dynamic routes, excluded files, unsupported packages and unrecognised service calls can still prevent a journey from working. The report cannot certify the entire application.
