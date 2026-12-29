@@ -30,20 +30,34 @@ Choose the project before the reviewer. Changing the project clears the previous
 
 Select **Submit request** once. When you see the confirmation, select **Open request**. If the page loses connection, check the list before creating another request.
 
+## Claim a video
+
+Submitting a request puts it in the project's author queue. The requester can open it to see the current video author and progress. SimuRepo sends in-app notifications when someone claims the video, transfers it or hands a draft to the reviewer.
+
+1. As a project Author or Developer, open **Training requests**. Under **Author queue**, select **Available to claim**, choose a project if needed and press **Apply**.
+2. Open a request and check its audience, deadline and expected outcome. Choose **Claim video**. The requester and assigned reviewer cannot claim it.
+3. Look for your name under **Video author**. If someone else claimed it first, choose **Refresh request**. Use **My videos** in the author queue to find your own work.
+
+If there is no eligible author, ask a tenant administrator to grant another colleague project access and an author role. If an author loses access, another eligible author can claim the request.
+
+## Transfer a video
+
+The current owner or a project Developer can open **Transfer video**, select another eligible author, enter a reason and choose **Confirm transfer**. Use this for planned absence. Wait for any queued or running recording to finish first. The original author remains credited on existing recordings. Download your local storyboard before transferring. It does not move with the request.
+
 ## Plan a video
 
-If you have author access, open **Training requests** and select a brief submitted by someone else. The assigned reviewer cannot edit the storyboard.
+Open a request you own.
 
 1. Choose **Open storyboard** under **Video plan**. SimuRepo checks the project's saved journeys for the same title and expected outcome. If several match, expand each to compare the steps and choose one.
 2. Review the introduction, demonstration and outcome with **Next scene**. If you see **Brief only**, fill in the missing demonstration yourself. Check the steps against the application and use fictional examples.
 3. Edit **What to show** and **Caption draft** separately. Use **Move earlier**, **Move later**, **Add scene** or **Remove scene** to adjust the sequence.
 4. Choose **Download plan** before leaving or refreshing. Your JSON file contains the scenes and estimated reading times. Edits stay in this tab and are lost when you leave.
 
-Planning does not claim the request or start a recording. The captions are drafts. Their timings have not been measured against footage.
+Claiming and planning do not start a recording. The captions are drafts. Their timings have not been measured against footage.
 
 ## Start a recording
 
-As an authorised author or developer, open the request and find **Generate recording**. Check the scenario and revision, then select **Queue job**. The pilot records the configured vehicle journey. Changing the request text alone does not create a new simulation.
+As the current video author, open the request and find **Generate recording**. Check the scenario and revision, then select **Queue job**. The pilot records the configured vehicle journey. Changing the request text alone does not create a new simulation.
 
 ## Follow progress
 
