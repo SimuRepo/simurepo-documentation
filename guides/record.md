@@ -65,9 +65,21 @@ You need project Developer access as well as ownership, an approved Azure DevOps
 3. Select the application's original entry if several are available. **Host** identifies an application that loads other modules. Choose it for the surrounding navigation. **Remote** identifies a module it can load. Choose a fictional role if offered, then **Launch rehearsal**.
 4. Try the menus and dialogs while the status says **Rehearsal / camera off**. Click inside the app. Use **Tab**, arrow keys and Enter for options. To fill a field, click it, choose a fictional value and press **Fill focused field**. Use **Refresh view** for delayed changes. **Reset application** starts fresh.
 
-If launch is disabled, open **Show all detected issues** when available. Each issue lists a dependency or limitation and the file where SimuRepo detected it. A developer can check the project's lockfile and local modules against the prepared runner. After an update, retrieve the approved revision again. Selecting another entry changes which application you rehearse.
+### Focus on one journey
+
+When a host has lazy modules, choose **Focus on this journey**. SimuRepo suggests modules by matching their names against the saved plan and its evidence. Open **Journey modules** to check the selection. Include every route you need, including nested modules that appear as you select their parents. To restore the complete dependency check, choose **All modules**.
+
+The application still loads its own startup code. A required startup dependency can block every journey. An excluded route is unavailable in the focused rehearsal. If you need it, download any take you want to keep, end the session and include that module before launching again.
+
+Expand the compatible package list to see versions identified from the lockfile. If launch is disabled, open **Show all detected issues** when available. Each issue lists a dependency or limitation and the file where SimuRepo detected it. A developer can check the project's lockfile and local modules against the prepared runner. After an update, retrieve the approved revision again. Selecting another entry changes which application you rehearse.
 
 Full application mode supports self-contained React applications with an original JSX or TSX entry, compatible local dependencies and offline data. Lazy routes and federated modules can load from the same approved revision when their import paths and configuration are explicit. Live sign-in, service calls, externally hosted modules and unsupported packages can prevent rehearsal. A component or simulated menu cannot be used in place of the application. If setup fails, check Docker Desktop and close other previews. Ask the project developer about unsupported dependencies.
+
+### Use fictional services
+
+Choose **Operator** for example changes or **Observer** for read-only access to the example service. Under **Fictional data settings**, use the collection name expected by the application. For example, enter `orders` if the application lists records at `/api/orders`. The default is `records`. Use fictional information only.
+
+The application must use a compatible session, permissions or collection interface. SimuRepo supplies an example identity and record inside the rehearsal. No live credentials are issued. Reset clears example edits. If a sign-in page or an empty screen appears, stop and ask a developer to check the service contract before recording.
 
 ## Record a local take
 
