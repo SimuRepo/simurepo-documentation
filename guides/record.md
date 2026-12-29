@@ -62,7 +62,7 @@ You need project Developer access as well as ownership, an approved Azure DevOps
 
 1. Save your plan, then choose **Rehearse application**. Check the repository and commit.
 2. Choose **Retrieve approved revision**. An eligible tenant administrator can use the saved token. Otherwise, use your own [read token](azure-devops.md) in the portal if authorised.
-3. Select the application's original entry if several are available. **Host** identifies an application that loads other modules. Choose it for the surrounding navigation. **Remote** identifies a module it can load. Choose a fictional role if offered, then **Launch rehearsal**.
+3. Select the application's original entry if several are available. **Host** identifies an application that loads other modules. Choose it for the surrounding navigation. **Remote** identifies a module it can load. Choose a fictional role if offered. **Operator** can edit example records and **Observer** can read them. If **Application role** appears, choose the role whose menu you want to demonstrate. This uses labels detected in the app and has no effect on real access. Under **Start rehearsal at**, keep **Application home** or select a local section included in your journey. Choose **Launch rehearsal**.
 4. Try the menus and dialogs while the status says **Rehearsal / camera off**. Click inside the app. Use **Tab**, arrow keys and Enter for options. To fill a field, click it, choose a fictional value and press **Fill focused field**. Use **Refresh view** for delayed changes. **Reset application** starts fresh.
 
 ### Focus on one journey
@@ -81,7 +81,7 @@ Choose **Operator** for example changes or **Observer** for read-only access to 
 
 The application must use a compatible session, permissions or collection interface. SimuRepo supplies an example identity and record inside the rehearsal. No live credentials are issued. Reset clears example edits. If SimuRepo reports **fictional identity only**, **fictional configuration** or **notifications offline**, check the screens and outcomes you intend to teach. The local session cannot issue live access tokens or receive real notifications. Stop if you see a sign-in page, missing records, placeholder values that change the meaning of the lesson or a blank screen.
 
-After an offline runner update, restart the local launcher and choose **Retrieve approved revision** again. Check the saved revision and selected modules before launching. A successful dependency check means the rehearsal can be attempted. Confirm that the application opens and that the task matches the requested outcome before recording.
+After an offline runner update, restart the local launcher and choose **Retrieve approved revision** again. Check the saved revision and selected modules before launching. If the offline build fails, check the prepared package versions and try a smaller set of modules. If the app stops during rehearsal, check the fictional role, starting section and service requirements. A permissions message inside the app can mean that the example identity lacks required data. Stop and ask the project developer to verify the offline setup before recording. A successful dependency check means the rehearsal can be attempted. Confirm that the application opens and that the task matches the requested outcome before recording.
 
 ## Record a local take
 
