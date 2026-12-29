@@ -100,6 +100,8 @@ The local React 18 profile checks package versions against the repository lockfi
 
 End an existing preview and start a new one to pick up runner changes. For supported Axios requests, the runner reads the linked code to recognise lists, individual records, pagination and versioned API paths. It can supply a fictional profile, people for a picker, notification counts and a read-only app availability check. The availability check uses an isolated address and accepts only the expected query fields. It cannot update an account or grant access.
 
+Some screens close a messaging connection when you leave them. For supported SockJS connections, the preview can acknowledge one matching cleanup request for a fictional connection created in that browser session. It opens no live socket and deletes no application records.
+
 ### Recognise offline simulations
 
 Some screens use services that normally run outside the application. In a full application preview, look for these labels before planning a recording.
