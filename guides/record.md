@@ -1,6 +1,6 @@
 # Request and record a lesson
 
-A request tells the author what to demonstrate. A recording starts only when someone with permission queues the job.
+A request tells the author what to demonstrate. You can rehearse a supported application locally, then start a take yourself. The separate pilot workflow lets you queue a configured recording for review.
 
 ## Try guided practice on a prepared computer
 
@@ -26,7 +26,7 @@ Open **Training requests** and choose **New training request**. Start with the o
 | Project | Vehicle amendments |
 | Reviewer | Leave **Choose at submission** selected to decide later. |
 
-If you preselect an independent reviewer, they will receive the recording as soon as it finishes. Changing the project clears the selection. If nobody is available, ask the administrator to check the reviewer’s project access.
+For queued jobs, a preselected independent reviewer receives the recording when it finishes. Changing the project clears the selection. If nobody is available, ask the administrator to check the reviewer’s project access.
 
 Select **Submit request** once. When you see the confirmation, select **Open request**. If the page loses connection, check the list before creating another request.
 
@@ -42,20 +42,39 @@ If there is no eligible author, ask a tenant administrator to grant another coll
 
 ## Transfer a video
 
-The current owner or a project Developer can open **Transfer video**, select another eligible author, enter a reason and choose **Confirm transfer**. Use this for planned absence. Wait for any queued or running recording to finish first. The original author remains credited on existing recordings. Download your local storyboard before transferring. It does not move with the request.
+The current owner or a project Developer can open **Transfer video**, select another eligible author, enter a reason and choose **Confirm transfer**. Use this for planned absence. Wait for any queued or running recording to finish first. The original author remains credited on existing recordings. Save your plan before transferring. The new author can resume the saved revisions. Download local footage separately before leaving.
 
 ## Plan a video
 
 Open a request you own.
 
-1. Choose **Open storyboard** under **Video plan**. SimuRepo checks the project's saved journeys for the same title and expected outcome. If several match, expand each to compare the steps and choose one.
+1. Choose **Open storyboard** under **Video plan**. SimuRepo checks the project's saved journeys for the same title and expected outcome. If several match, expand each to compare the steps and choose one. If there is no exact match, review any suggestions from saved project analysis and choose a path or **Use brief only**.
 2. Review the introduction, demonstration and outcome with **Next scene**. If you see **Brief only**, fill in the missing demonstration yourself. Check the steps against the application and use fictional examples.
 3. Edit **What to show** and **Caption draft** separately. Use **Move earlier**, **Move later**, **Add scene** or **Remove scene** to adjust the sequence.
-4. Choose **Download plan** before leaving or refreshing. Your JSON file contains the scenes and estimated reading times. Edits stay in this tab and are lost when you leave.
+4. Name the scenario and choose **Save plan**. Reopen the request through **My videos** to continue. Use **Compare revision** to check an earlier version. **Download plan** saves a JSON copy with estimated reading times.
+5. If a save conflicts, download your changes before choosing **Reload saved plan**. Reapply the edits you want to keep. If the source changed, check every scene against the new revision before confirming and saving. If the portal says **Local draft only**, download your plan before leaving.
 
 Claiming and planning do not start a recording. The captions are drafts. Their timings have not been measured against footage.
 
-## Start a recording
+## Rehearse an application locally
+
+You need project Developer access as well as ownership, an approved Azure DevOps revision and a prepared Docker runner on the local machine. Use only a repository approved for offline rehearsal with fictional data. Never enter personal details or live sign-in credentials in the application.
+
+1. Save your plan, then choose **Rehearse application**. Check the repository and commit.
+2. Choose **Retrieve approved revision**. An eligible tenant administrator can use the saved token. Otherwise, use your own [read token](azure-devops.md) in the portal if authorised.
+3. Select the application's original entry if several are available. Review dependency warnings and choose a fictional role if offered. Choose **Launch rehearsal**.
+4. Try the menus and dialogs while the status says **Rehearsal / camera off**. Click inside the app. Use **Tab**, arrow keys and Enter for options. To fill a field, click it, choose a fictional value and press **Fill focused field**. Use **Refresh view** for delayed changes. **Reset application** starts fresh.
+
+Full application mode supports self-contained React applications with an original JSX or TSX entry, compatible local dependencies and offline data. Live sign-in, service calls and unsupported packages can prevent rehearsal. A component or simulated menu cannot be used in place of the application. If setup fails, check Docker Desktop and close other previews. Ask the project developer about unsupported dependencies.
+
+## Record a local take
+
+1. Choose the scene, then **Start recording**. Select another scene as you move through the task, or **Unplanned action** to explore. The video captures the app page. Form fields are masked. Check the result for any sensitive text elsewhere.
+2. Use **Pause** and **Resume** to leave time out of the recording. Choose **Stop recording** within three minutes and 500 actions. The local session expires after ten minutes. Large recordings can reach storage limits sooner.
+3. Play the video and choose **Download MP4** and **Download actions**. The action log includes measured times and scene references. Local takes have no automatic captions or review submission.
+4. **Discard take** removes the current take. **Retake from start** also resets the application. Both require a new **Start recording**. Download anything you want to keep first. Leaving the session clears temporary footage. Files you already downloaded remain on your computer.
+
+## Queue a pilot recording for review
 
 As the current video author, open the request and find **Generate recording**. Check the scenario and revision, then select **Queue job**. The pilot records the configured vehicle journey. Changing the request text alone does not create a new simulation.
 
