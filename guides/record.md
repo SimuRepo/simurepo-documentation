@@ -62,12 +62,14 @@ You need project Developer access as well as ownership, an approved Azure DevOps
 
 1. Save your plan, then choose **Rehearse application**. Check the repository and commit.
 2. Choose **Retrieve approved revision**. An eligible tenant administrator can use the saved token. Otherwise, use your own [read token](azure-devops.md) in the portal if authorised.
-3. Select the application's original entry if several are available. **Host** identifies an application that loads other modules. Choose it for the surrounding navigation. **Remote** identifies a module it can load. Choose a fictional role if offered. **Operator** can edit example records and **Observer** can read them. If **Application role** appears, choose the role whose menu you want to demonstrate. This uses labels detected in the app and has no effect on real access. Under **Start rehearsal at**, keep **Application home** or select a local section included in your journey. Choose **Launch rehearsal**.
+3. Select the application's original entry if several are available. **Host** identifies an application that loads other modules. Choose it for the surrounding navigation. **Remote** identifies a module it can load. Choose a fictional role if offered. **Operator** can edit example records and **Observer** can read them. If **Application role** appears, choose the role whose menu you want to demonstrate. This uses labels detected in the app and has no effect on real access. If **Fictional module access** appears, select the module whose membership you want to simulate. This is an offline example and changes no real account. Include both the host home page and the module's landing page under **Journey modules**. Under **Start rehearsal at**, keep **Application home** or select a local section included in your journey. Choose **Launch rehearsal**.
 4. Try the menus and dialogs while the status says **Rehearsal / camera off**. Click inside the app. Use **Tab**, arrow keys and Enter for options. To fill a field, click it, choose a fictional value and press **Fill focused field**. Use **Refresh view** for delayed changes. **Reset application** starts fresh.
 
 ### Focus on one journey
 
 When a host has lazy modules, choose **Focus on this journey**. SimuRepo suggests modules by matching their names against the saved plan and its evidence. Open **Journey modules** to check the selection. Include every route you need, including nested modules that appear as you select their parents. To restore the complete dependency check, choose **All modules**.
+
+For supported React i18next applications, **repository translations** means a single compatible English dictionary was found in the approved revision. If labels appear as keys, check the dictionary and package versions before recording.
 
 The application still loads its own startup code. A required startup dependency can block every journey. An excluded route is unavailable in the focused rehearsal. If you need it, download any take you want to keep, end the session and include that module before launching again.
 
