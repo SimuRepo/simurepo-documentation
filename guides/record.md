@@ -79,7 +79,9 @@ Full application mode supports self-contained React applications with an origina
 
 Choose **Operator** for example changes or **Observer** for read-only access to the example service. Under **Fictional data settings**, use the collection name expected by the application. For example, enter `orders` if the application lists records at `/api/orders`. The default is `records`. Use fictional information only.
 
-The application must use a compatible session, permissions or collection interface. SimuRepo supplies an example identity and record inside the rehearsal. No live credentials are issued. Reset clears example edits. If a sign-in page or an empty screen appears, stop and ask a developer to check the service contract before recording.
+The application must use a compatible session, permissions or collection interface. SimuRepo supplies an example identity and record inside the rehearsal. No live credentials are issued. Reset clears example edits. If SimuRepo reports **fictional identity only**, **fictional configuration** or **notifications offline**, check the screens and outcomes you intend to teach. The local session cannot issue live access tokens or receive real notifications. Stop if you see a sign-in page, missing records, placeholder values that change the meaning of the lesson or a blank screen.
+
+After an offline runner update, restart the local launcher and choose **Retrieve approved revision** again. Check the saved revision and selected modules before launching. A successful dependency check means the rehearsal can be attempted. Confirm that the application opens and that the task matches the requested outcome before recording.
 
 ## Record a local take
 
