@@ -62,10 +62,12 @@ You need project Developer access as well as ownership, an approved Azure DevOps
 
 1. Save your plan, then choose **Rehearse application**. Check the repository and commit.
 2. Choose **Retrieve approved revision**. An eligible tenant administrator can use the saved token. Otherwise, use your own [read token](azure-devops.md) in the portal if authorised.
-3. Select the application's original entry if several are available. Review dependency warnings and choose a fictional role if offered. Choose **Launch rehearsal**.
+3. Select the application's original entry if several are available. **Host** identifies an application that loads other modules. Choose it for the surrounding navigation. **Remote** identifies a module it can load. Choose a fictional role if offered, then **Launch rehearsal**.
 4. Try the menus and dialogs while the status says **Rehearsal / camera off**. Click inside the app. Use **Tab**, arrow keys and Enter for options. To fill a field, click it, choose a fictional value and press **Fill focused field**. Use **Refresh view** for delayed changes. **Reset application** starts fresh.
 
-Full application mode supports self-contained React applications with an original JSX or TSX entry, compatible local dependencies and offline data. Live sign-in, service calls and unsupported packages can prevent rehearsal. A component or simulated menu cannot be used in place of the application. If setup fails, check Docker Desktop and close other previews. Ask the project developer about unsupported dependencies.
+If launch is disabled, open **Show all detected issues** when available. Each issue lists a dependency or limitation and the file where SimuRepo detected it. A developer can check the project's lockfile and local modules against the prepared runner. After an update, retrieve the approved revision again. Selecting another entry changes which application you rehearse.
+
+Full application mode supports self-contained React applications with an original JSX or TSX entry, compatible local dependencies and offline data. Lazy routes and federated modules can load from the same approved revision when their import paths and configuration are explicit. Live sign-in, service calls, externally hosted modules and unsupported packages can prevent rehearsal. A component or simulated menu cannot be used in place of the application. If setup fails, check Docker Desktop and close other previews. Ask the project developer about unsupported dependencies.
 
 ## Record a local take
 
