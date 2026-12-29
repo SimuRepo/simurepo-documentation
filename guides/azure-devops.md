@@ -57,6 +57,14 @@ On a local development installation, open **Projects** and select the connected 
 4. Expand **Review API calls**. Check the file and line for each call that needs review. For supported paths, choose an example object or list if the automatic response is unsuitable. These choices apply to this project, repository and commit in the current workspace until reload or sign-out.
 5. Return to the application, select a fictional role if prompted and choose **Test startup in Docker**. This sends linked files to the isolated local runner and returns a single image. Check it for errors, missing content and unexpected sign-in prompts. The test ends without recording. Rehearse the actual journey before relying on any screen.
 
+### Open the full application
+
+From **Projects**, open the connected project and choose **Open full application**. This uses the approved source already in the tab or retrieves the saved revision with your permitted PAT. No findings or journey drafts are replaced.
+
+Select the application if more than one is available, choose a fictional role if prompted and select **Start full application**. The complete host or standalone app opens in a dedicated view with the linked modules included, fictional read-only data and recording off. **Full screen** hides the browser controls. Choose **End preview** to return.
+
+If the host is blocked, review the import diagnostics. Individual remote modules and startup-only tests cannot substitute for the full host.
+
 ### Explore the application
 
 Expand the application entry and choose the fictional application role if one is required. **All detected modules (fictional)** simulates supported module flags in the linked source. Choose a single module or **Use the app default** to compare menus. This does not grant access to any real system. Role checks or server-side rules can still hide a screen.
