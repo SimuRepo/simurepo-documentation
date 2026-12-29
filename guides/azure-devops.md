@@ -47,6 +47,20 @@ Choose **Save connection** to keep the organisation, Azure project, repository, 
 
 Each SimuRepo project has one saved connection. Replacing it also clears its saved findings and journey drafts. Download the report and each journey you want to keep before confirming replacement.
 
+## Import a frontend for offline rehearsal
+
+On a local development installation, open **Projects** and select the connected project as a Developer. Only import a revision you have reviewed and are authorised to run locally.
+
+1. Choose **Import frontend**. Check the saved commit and the access method. An eligible tenant administrator can use the saved PAT. Otherwise use a one-time Code (Read) PAT.
+2. Choose **Start frontend import**. The browser examines supported source files, React application entries, route declarations and possible API calls. Preview source stays in this tab for up to one hour. Local AI receives aggregate counts only and suggests which checks to tackle first. If the model is unavailable, continue with the static results.
+3. Under **Application checks**, expand **Review route declarations** to see file names and line numbers. A linked route file can still point to a screen outside the prepared bundle. Expand an application to check its dependencies. Review dependency errors. Some entries support only startup and detected home pages. Other lazy routes are excluded from that test.
+4. Expand **Review API calls**. Check the file and line for each call that needs review. For supported paths, choose an example object or list if the automatic response is unsuitable. These choices apply to this project, repository and commit in the current workspace until reload or sign-out.
+5. Return to the application, select a fictional role if prompted and choose **Test startup in Docker**. This sends linked files to the isolated local runner and returns a single image. Check it for errors, missing content and unexpected sign-in prompts. The test ends without recording. Rehearse the actual journey before relying on any screen.
+
+A successful startup only verifies that a frame was returned. Dynamic routes, excluded files, unsupported packages and unrecognised service calls can still prevent a journey from working. The report cannot certify the entire application.
+
+Choose **Save findings** separately if you want to replace the project analysis. Review the impact on existing journeys before confirming. Startup images and response choices are excluded from saved findings.
+
 ## Analyse and save the results
 
 Open **Projects** in the application workspace and select the connected project. Analysis and import require an assigned developer with `jobs.write`. An administrator who also does this work needs the same workspace access.
