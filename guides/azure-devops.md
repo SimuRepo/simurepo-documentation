@@ -57,6 +57,10 @@ On a local development installation, open **Projects** and select the connected 
 4. Expand **Review API calls**. Check the file and line for each call that needs review. For supported paths, choose an example object or list if the automatic response is unsuitable. These choices apply to this project, repository and commit in the current workspace until reload or sign-out.
 5. Return to the application, select a fictional role if prompted and choose **Test startup in Docker**. This sends linked files to the isolated local runner and returns a single image. Check it for errors, missing content and unexpected sign-in prompts. The test ends without recording. Rehearse the actual journey before relying on any screen.
 
+The local React 18 profile checks package versions against the repository lockfile. It includes supported editors, tables, calendars, charts, drag-and-drop controls and mapping libraries. Remote tiles, embedded reports and hosted document services still require offline alternatives. The runner installs only its own pinned public packages with install scripts disabled. A repository cannot choose install commands.
+
+An application can link up to 4,096 files within 8 MiB. Supported assets include inline image data in CSS and small lookup tables of two- or three-letter uppercase codes. An unavailable image can appear as a placeholder. Missing configuration can use fictional values for recognised settings. Verify branding, permissions and business rules before recording.
+
 A successful startup only verifies that a frame was returned. Dynamic routes, excluded files, unsupported packages and unrecognised service calls can still prevent a journey from working. The report cannot certify the entire application.
 
 Choose **Save findings** separately if you want to replace the project analysis. Review the impact on existing journeys before confirming. Startup images and response choices are excluded from saved findings.
