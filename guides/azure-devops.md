@@ -113,6 +113,8 @@ Tabs in the same tab list keep their identity when a count badge changes or swit
 
 ### Read the results
 
+Choose **Download walkthrough report** to save a plain text file before leaving the page. It includes the summary, every processed check across all pages and filters, alternate routes and route details, even when collapsed. If you cancel after a result arrives, the download includes the partial results. The file is created in your browser. Review screen and route names before sharing it. No screenshots, source code, credentials or saved route preferences are attached.
+
 **Original checks** count each planned interaction or screen once. **Alternate routes** shows how many extra attempts passed, were skipped or need review. **All attempts** tracks progress through the combined queue. For example, if 9 original checks and 2 alternate routes were skipped, the original skip count is 9. A working alternative leaves the original result intact.
 
 **Feature groups** combine similar route or control checks. A group counts as covered when at least one check passes without missing or denied requests. **Record interactions** show how many attempts to open a record were verified. Targets outside the sample are reported separately. They do not count as passes or skips.
