@@ -21,7 +21,7 @@ Choose **Open project** or open it from **Projects** as an assigned Developer wi
 
 For a revision you have reviewed and are authorised to run, choose **Import frontend** and **Start frontend import**. Connection and static analysis can succeed even when a runtime dependency is unsupported. SimuRepo selects the React 18.3.1 or 19.3.1 profile from the lockfile. React DOM and linked packages must match the installed profile. Check the compatibility message and dependency findings before trying the [offline walkthrough](azure-devops.md#import-a-frontend-for-offline-rehearsal).
 
-If a repository provides an offline application with fictional data, SimuRepo can select it even when another entry needs deployment settings. Check the selected path under **Full application**, then choose **Start full application**. A populated list can come from an in-memory provider, so the generated API counter may stay at zero. Choose **Run AI walkthrough** to test navigation separately.
+If a repository provides an offline application with fictional data, SimuRepo can select it even when another entry needs deployment settings. Check the selected path under **Full application**, then choose **Start full application**. A populated list can come from an in-memory provider, so the generated API counter may stay at zero. Choose **Run AI walkthrough** to test navigation separately. Expand **Walkthrough results** to see record sampling, verified feature groups and reasons for skipped actions.
 
 ## Update the connection
 

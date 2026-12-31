@@ -73,7 +73,17 @@ If the host is blocked, review the import diagnostics. Individual remote modules
 4. Open **Walkthrough results** to see which interactions worked. For a long report, use **Show checks** to select **Needs review** or **Skipped**. Use **Next checks** and **Previous checks** to move through 50 results at a time.
 5. Choose **Start full application** to try the retained responses. They stay in this tab for the current project, login and revision. They do not train the model or change the real API. Repeat the walkthrough for other roles. If a screen keeps displaying an earlier error after navigation, choose **Reset application**.
 
+#### How the walkthrough chooses checks
+
+SimuRepo tries a new route or control before spending more time on another record with the same layout. It samples up to three targets for each recognised numeric record route or repeated table action. When a whole list appears together it picks the first, middle and last items. Links with different destinations such as details and edit stay separate. The walkthrough can still miss differences that only appear on individual records.
+
+Tabs in the same tab list keep their identity when a count badge changes or switching tabs changes the URL. For supported Faker imports, the walkthrough starts each isolated check with a consistent sequence of fictional data. Your interactive preview can show different examples.
+
 #### Read the results
+
+**Feature groups** combine similar route or control checks. A group counts as covered when at least one check passes without missing or denied requests. **Record interactions** show how many attempts to open a record were verified. Targets outside the sample are reported separately. They do not count as passes or skips.
+
+Expand **Walkthrough results** to see skip reasons. For long lists, choose **Tried groups without a pass** to see one example per unsuccessful group, or **Rechecked** to review delayed controls. During a check, Playwright can wait once for the same control to appear or for an earlier click to take effect. It never repeats that click to force a result. If a control disappears, a page redirects or a popup is blocked, the report explains what happened.
 
 A **verified** interaction produced an observable change, such as a new panel or page. A **skipped** check can mean a redirect, a missing control or a click with no observable effect. **Popup blocked** means a control tried to open a new window. The walkthrough kept it closed. A loaded screen can still have missing API responses. Repeated requests already reported on Home are counted separately. A field can count more than once if different paths lead to the same form. Labels identify simulated chat, editors, PDF viewers, maps and reports.
 
