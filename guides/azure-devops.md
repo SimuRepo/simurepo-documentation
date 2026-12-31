@@ -119,6 +119,10 @@ Expand **Walkthrough results** to see skip reasons. For long lists, choose **Tri
 
 A **verified** interaction produced an observable change, such as a new panel or page. A **skipped** check can mean a redirect, a missing control or a click with no observable effect. **Popup blocked** means a control tried to open a new window. The walkthrough kept it closed. A loaded screen can still have missing API responses. Repeated requests already reported on Home are counted separately. A field can count more than once if different paths lead to the same form. Labels identify simulated chat, editors, PDF viewers, maps and reports.
 
+For longer reports, use **Show checks** and choose **Alternate routes**. The walkthrough compares drawers, panels and selection state before and after an interaction. It can check a safe internal redirect separately. **Observed redirect matched** means a click reached a destination previously observed for that route. A safe internal popup destination can open in a fresh offline check with no access to the original window. External destinations stay blocked. A successful screen check leaves the original skipped click visible.
+
+When several safe alternatives are available, local AI can choose between an observed link, a fresh parent screen, a direct route or a redirect destination. It receives only predefined labels describing the interaction, skip reason and available choices. If the model is unavailable, the runner uses the first safe option. Every alternative must pass its own check.
+
 For eligible GET failures, local AI receives anonymous usage clues and the previous response shape. Playwright tests one change at a time by repeating the affected visits. It keeps a change only if an error clears or fewer requests are unmapped. Every affected check must still work, try at least as many fields and have no increase in missing or denied requests. If a fix reveals another screen, the walkthrough explores it and reviews new read failures. Manual choices take priority. Under **Review API calls**, use **Skip generated response** to opt out.
 
 #### Understand partial coverage
