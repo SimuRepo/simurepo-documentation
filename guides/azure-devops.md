@@ -97,21 +97,23 @@ Select the application if more than one is available, choose a fictional role if
 
 If the host is blocked, review the import diagnostics. Individual remote modules and startup-only tests cannot substitute for the full host.
 
-### Run an AI walkthrough
+## Run an AI walkthrough
 
 1. Open **Import frontend** or **Open full application**. Select the complete application and a fictional role. If you used import, wait for the initial AI review.
 2. Choose **Run AI walkthrough**. Playwright explores the application in network-disabled Docker. It follows visible internal links, switches modules and tabs, opens records and tries blank fields with fictional values. Each check starts in a fresh browser session. Playwright repeats the steps needed to reach a control, including field changes that reveal more options. It skips sensitive controls, leaves existing values alone and blocks form submission. Recording stays off.
 3. Watch the queue grow as the walkthrough discovers more checks. It continues until the queue is empty or a safety limit stops it. **Cancel walkthrough** stops the run and keeps the results so far.
-4. Open **Walkthrough results** to see which interactions worked. For a long report, use **Show checks** to select **Needs review** or **Skipped**. Use **Next checks** and **Previous checks** to move through 50 results at a time.
+4. Open **Walkthrough results** to see which interactions worked. Use **Show checks** to find skipped checks and issues. When the runner tries another route, choose **Skipped originals** or **Originals to review** to see only the first attempts. Use **Next checks** and **Previous checks** to move through 50 results at a time.
 5. Choose **Start full application** to try the retained responses. They stay in this tab for the current project, login and revision. They do not train the model or change the real API. Repeat the walkthrough for other roles. If a screen keeps displaying an earlier error after navigation, choose **Reset application**.
 
-#### How the walkthrough chooses checks
+### How the walkthrough chooses checks
 
 SimuRepo tries a new route or control before spending more time on another record with the same layout. It samples up to three targets for each recognised numeric record route or repeated table action. When a whole list appears together it picks the first, middle and last items. Links with different destinations such as details and edit stay separate. The walkthrough can still miss differences that only appear on individual records.
 
 Tabs in the same tab list keep their identity when a count badge changes or switching tabs changes the URL. For supported Faker imports, the walkthrough starts each isolated check with a consistent sequence of fictional data. Your interactive preview can show different examples.
 
-#### Read the results
+### Read the results
+
+**Original checks** count each planned interaction or screen once. **Alternate routes** shows how many extra attempts passed, were skipped or need review. **All attempts** tracks progress through the combined queue. For example, if 9 original checks and 2 alternate routes were skipped, the original skip count is 9. A working alternative leaves the original result intact.
 
 **Feature groups** combine similar route or control checks. A group counts as covered when at least one check passes without missing or denied requests. **Record interactions** show how many attempts to open a record were verified. Targets outside the sample are reported separately. They do not count as passes or skips.
 
@@ -119,13 +121,25 @@ Expand **Walkthrough results** to see skip reasons. For long lists, choose **Tri
 
 A **verified** interaction produced an observable change, such as a new panel or page. A **skipped** check can mean a redirect, a missing control or a click with no observable effect. **Popup blocked** means a control tried to open a new window. The walkthrough kept it closed. A loaded screen can still have missing API responses. Repeated requests already reported on Home are counted separately. A field can count more than once if different paths lead to the same form. Labels identify simulated chat, editors, PDF viewers, maps and reports.
 
-For longer reports, use **Show checks** and choose **Alternate routes**. The walkthrough compares drawers, panels and selection state before and after an interaction. It can check a safe internal redirect separately. **Observed redirect matched** means a click reached a destination previously observed for that route. A safe internal popup destination can open in a fresh offline check with no access to the original window. External destinations stay blocked. A successful screen check leaves the original skipped click visible.
+Open **Route details** on a skipped check to compare the expected and reached screens and see whether a safe alternative was available. Restricted destinations are hidden. Query strings are omitted. Use **Show checks** and choose **Alternate routes** to find the related attempt by number.
 
-When several safe alternatives are available, local AI can choose between an observed link, a fresh parent screen, a direct route or a redirect destination. It receives only predefined labels describing the interaction, skip reason and available choices. If the model is unavailable, the runner uses the first safe option. Every alternative must pass its own check.
+**Visual change detected** means the runner saw a stable change, such as a new drawing on a canvas. The offline browser compares frames in memory. It excludes the clicked control and masks sensitive and moving regions from comparison. It sends no frames to the model or portal. This comparison can add time to a walkthrough. Small, transient or offscreen changes may go unverified.
+
+The walkthrough compares drawers, panels and selection state before and after an interaction. It can check a safe internal redirect separately. **Observed redirect matched** means a click reached a destination previously observed for that route. A safe internal popup destination can open in a fresh offline check with no access to the original window. External destinations stay blocked. A successful screen check leaves the original skipped click visible.
+
+When several safe alternatives are available, local AI can choose between an observed link, a fresh parent screen, a direct route or a redirect destination. It can also wait for a quiet screen before trying a delayed control. It receives only predefined labels describing the interaction, skip reason, navigation evidence and available choices. For example, it can learn that a tab followed a field change or that the screen was unchanged after waiting. If the model is unavailable, the runner uses the first safe option. Every alternative must pass its own check.
+
+### Control what the browser remembers
+
+**Walkthrough memory** is on by default. After a run, the browser remembers successful route strategies for up to 30 days, with a maximum of 256 entries. It stores hashed identifiers, the selected strategy and a timestamp. Choices are scoped to your sign-in, workspace, project, repository versions, application and role. The next walkthrough may use a saved choice only when the runner offers that option again. The **(reused)** label means the runner tried it again. If the check fails, the browser drops that preference.
+
+Turn off **Remember successful route choices in this browser** before a run to skip reading and saving preferences for that run. After a walkthrough, choose **Clear saved route choices** to clear the current scope. The application can keep working when browser storage is unavailable.
+
+### Repair missing reads
 
 For eligible GET failures, local AI receives anonymous usage clues and the previous response shape. Playwright tests one change at a time by repeating the affected visits. It keeps a change only if an error clears or fewer requests are unmapped. Every affected check must still work, try at least as many fields and have no increase in missing or denied requests. If a fix reveals another screen, the walkthrough explores it and reviews new read failures. Manual choices take priority. Under **Review API calls**, use **Skip generated response** to opt out.
 
-#### Understand partial coverage
+### Understand partial coverage
 
 The walkthrough checks what the selected role can reach through supported controls. Hidden screens, unsupported widgets, protected actions and other roles can remain unchecked. Rehearse the workflow you intend to record.
 
@@ -133,7 +147,7 @@ The walkthrough checks what the selected role can reach through supported contro
 - A path can include up to 12 clicks. At each state the runner can collect up to 512 eligible links and 512 eligible controls. It tries up to 64 fields within ten seconds per form pass.
 - **Partial coverage** flags skipped or unfinished work. The report identifies time, queue, navigation, control, field or AI repair limits when reached.
 
-### Explore the application
+## Explore the application
 
 Expand the application entry and choose the fictional application role if one is required. **All detected modules (fictional)** simulates supported module flags in the linked source. Choose a single module or **Use the app default** to compare menus. This does not grant access to any real system. Role checks or server-side rules can still hide a screen.
 

@@ -31,6 +31,8 @@ For a revision you have reviewed and are authorised to run, choose **Import fron
 
 If a repository provides an offline application with fictional data, SimuRepo can select it even when another entry needs deployment settings. Check the selected path under **Full application**, then choose **Start full application**. A populated list can come from an in-memory provider, so the generated API counter may stay at zero. Choose **Run AI walkthrough** to test navigation separately. Expand **Walkthrough results** to see record sampling, verified feature groups and reasons for skipped actions.
 
+Use **Show checks** to compare **Skipped originals** with **Alternate routes** when the runner tries another path. Open **Route details** to see where an action led. **Walkthrough memory** lets you turn off or clear saved choices. See [how to read the results and manage saved choices](azure-devops.md#run-an-ai-walkthrough).
+
 ## Update the connection
 
 In **Administration** under **Projects**, choose **Manage connection**, then **Update connection**. Review the latest commit for the saved branch or enter a different branch in the same repository. Before replacing a saved revision, download any findings or journey drafts you need. Changing the revision clears those items. To try a different repository or provider, use a separate project.
