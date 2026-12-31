@@ -15,6 +15,12 @@ In the local setup portal, a global or tenant administrator can connect a public
 3. Choose **Review connection**. Check the owner, repository, branch and commit. Review only reads public metadata. **Edit details** lets you make changes before saving.
 4. Choose **Save connection**. If the branch changed while you were reviewing it, review the new commit before saving. The project stays at the saved commit until you update it.
 
+## Add public backend repositories
+
+After saving the frontend, a tenant administrator can open **Administration** then **Projects** and choose **Backend repositories**. Choose **Add public GitHub backend**, paste the repository URL, optionally enter a branch and choose **Review backend**. Verify the owner, repository and commit before choosing **Save backend**. Repeat for each service. You can mix public GitHub and Azure Repos regardless of the frontend provider.
+
+Return to the application to [import and check backend coverage](azure-devops.md#connect-backend-repositories). Existing frontend connections and drafts stay in place.
+
 ## Try the project
 
 Choose **Open project** or open it from **Projects** as an assigned Developer with write access. Choose **Analyse repository** and **Start analysis** to inspect the saved revision. SimuRepo checks that the repository is still public and has the same identity before downloading the pinned source archive.

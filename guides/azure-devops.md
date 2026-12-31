@@ -47,6 +47,22 @@ Choose **Save connection** to keep the organisation, Azure project, repository, 
 
 Each SimuRepo project has one saved connection. Replacing it also clears its saved findings and journey drafts. Download the report and each journey you want to keep before confirming replacement.
 
+## Connect backend repositories
+
+A tenant administrator can connect up to eight optional backend repositories per project. Start with a saved frontend from either supported provider. You can also leave the list empty.
+
+1. In **Administration**, choose **Projects** and open **Backend repositories** beside your project.
+2. Choose **Add Azure DevOps backend**. Enter the organisation and a PAT with **Code (Read)** for that organisation. Choose **Browse repositories**, select the Azure project and repository, then choose **Review backend**. For a public source, use [Add public GitHub backend](github.md#add-public-backend-repositories).
+3. Check the branch and commit. Choose **Save backend**. Repeat for each service. SimuRepo encrypts each Azure credential separately under your local Windows account. It never borrows the frontend PAT.
+4. As an assigned Developer with write access, open the project in the application. Choose **Import frontend**, then **Start frontend import**. To include private Azure backends, the same account also needs tenant administrator access.
+5. Expand **Backend coverage** to see supported response shapes, matched GET paths, conflicts and unavailable sources. Try **Run AI walkthrough** to check how the fictional responses work in the application.
+
+SimuRepo checks the pinned archives when you request a fresh preview or frontend import. It looks for OpenAPI or Swagger JSON and YAML files named openapi, swagger or api-docs and simple Spring controllers returning Java records. Supported reads include direct objects, arrays and common collection wrappers. References must be local to the specification. A matching GET path can supply field names and simple types for fictional responses. Dynamic routes, conflicting definitions and unsupported responses keep the existing frontend behaviour. Manual mock choices take priority.
+
+The local reader does not start backend services, query databases or copy example values. Business rules, authorisation and write behaviour still need review.
+
+Expand a saved backend to **Update backend** or **Remove backend**. For an Azure update, enter a current PAT. Removal deletes that backend credential. Import again to pick up changes. An already open preview keeps its original data until cleared or expired.
+
 ## Import a frontend for offline rehearsal
 
 On a local development installation, open **Projects** and select the connected project as a Developer. Only import a revision you have reviewed and are authorised to run locally.
