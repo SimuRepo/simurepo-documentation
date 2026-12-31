@@ -21,7 +21,7 @@ After saving the frontend, a tenant administrator can open **Administration** th
 
 There is no fixed backend count. Fresh imports check up to three repositories at a time. GitHub must confirm that the repository is still public and has the same identity before SimuRepo can reuse its cached contracts. If a check fails, other repositories continue.
 
-Return to the application to [import and check backend coverage](azure-devops.md#connect-backend-repositories). Existing frontend connections and drafts stay in place.
+Return to the application to [import and check backend coverage](azure-devops.md#connect-backend-repositories). Expand **Backend coverage** to inspect each repository. Use **GET path details** to compare exact and prefix matches, local AI suggestions and unresolved reads. Existing frontend connections and drafts stay in place.
 
 ## Try the project
 

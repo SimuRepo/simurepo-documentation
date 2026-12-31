@@ -67,7 +67,13 @@ If a repository is unavailable, the other checks continue. Review its message fo
 
 ### Which contracts can be used
 
-SimuRepo reads the pinned source archive when analysis is needed. It looks for OpenAPI or Swagger JSON and YAML files named openapi, swagger or api-docs and simple Spring controllers returning Java records. Supported reads include direct objects, arrays and common collection wrappers. References must be local to the specification. A matching GET path can supply field names and simple types for fictional responses. Dynamic routes, conflicting definitions and unsupported responses keep the existing frontend behaviour. Manual mock choices take priority.
+Expand **Backend coverage** and select a repository to see file counts, supported routes and reasons for skipped responses. Open **GET path details**, choose **Unmatched only** and search for a path. The total counts distinct supported frontend GET paths. Restricted and computed URLs stay outside that count.
+
+SimuRepo reads OpenAPI or Swagger JSON and YAML specifications named openapi, swagger or api-docs with local references. It also reads Spring GET mappings, Java records, inherited fields and DTO or entity fields, including classes using Lombok. It follows common response wrappers, collections and pages. Each shape can include up to 32 fields and three levels of nested objects. The reader keeps up to 500 shapes per repository.
+
+An exact GET path takes priority. SimuRepo also compares compatible gateway, service and version prefixes and recognises simple identifier parameters. Different explicit versions and conflicting definitions stay unresolved. Supported responses use fictional values. For example, an order under a numbered account can carry that account's ID in both the accountId field and the nested account.
+
+When a response is unclear, local AI can suggest an object, list or collection wrapper from anonymous usage clues and backend type hints. The model receives counts and predefined labels only. Suggestions appear separately from confirmed matches. If the local model is unavailable, static matches still work. To launch while review is pending, choose **Continue without AI review**. Manual mock choices take priority. Run **AI walkthrough** to check the rendered screens.
 
 The local reader does not start backend services, query databases or copy example values. Business rules, authorisation and write behaviour still need review.
 
