@@ -52,8 +52,8 @@ Each SimuRepo project has one saved connection. Replacing it also clears its sav
 A tenant administrator can connect up to eight optional backend repositories per project. Start with a saved frontend from either supported provider. You can also leave the list empty.
 
 1. In **Administration**, choose **Projects** and open **Backend repositories** beside your project.
-2. Choose **Add Azure DevOps backend**. Enter the organisation and a PAT with **Code (Read)** for that organisation. Choose **Browse repositories**, select the Azure project and repository, then choose **Review backend**. For a public source, use [Add public GitHub backend](github.md#add-public-backend-repositories).
-3. Check the branch and commit. Choose **Save backend**. Repeat for each service. SimuRepo encrypts each Azure credential separately under your local Windows account. It never borrows the frontend PAT.
+2. Choose **Add Azure DevOps backend**. If the frontend has a saved PAT, **Reuse saved PAT** is selected and the organisation is filled in. You can also select a saved backend PAT from this project. To use another organisation or credential, choose **Enter a new PAT**. If no PAT is saved, enter the organisation and a PAT with **Code (Read)**. Choose **Browse repositories**, select the Azure project and repository, then choose **Review backend**. For a public source, use [Add public GitHub backend](github.md#add-public-backend-repositories).
+3. Check the branch and commit. Choose **Save backend**. Repeat for each service. Only tenant administrators can reuse a PAT. The server checks the original organisation and uses the saved credential without revealing it in the browser. Each backend receives its own encrypted copy under your local Windows account. Replacing or deleting the original saved PAT leaves the other copies unchanged. Expiry or revocation in Azure DevOps affects every copy.
 4. As an assigned Developer with write access, open the project in the application. Choose **Import frontend**, then **Start frontend import**. To include private Azure backends, the same account also needs tenant administrator access.
 5. Expand **Backend coverage** to see supported response shapes, matched GET paths, conflicts and unavailable sources. Try **Run AI walkthrough** to check how the fictional responses work in the application.
 
@@ -61,7 +61,7 @@ SimuRepo checks the pinned archives when you request a fresh preview or frontend
 
 The local reader does not start backend services, query databases or copy example values. Business rules, authorisation and write behaviour still need review.
 
-Expand a saved backend to **Update backend** or **Remove backend**. For an Azure update, enter a current PAT. Removal deletes that backend credential. Import again to pick up changes. An already open preview keeps its original data until cleared or expired.
+Expand a saved backend to **Update backend** or **Remove backend**. For an Azure update, the current backend PAT is selected by default. You can choose another PAT for the same organisation. If browsing or review fails, check that the selected PAT can read the repository. Use **Change PAT** after browsing to switch credentials. Removal deletes that backend credential. Import again to pick up changes. An already open preview keeps its original data until cleared or expired.
 
 ## Import a frontend for offline rehearsal
 
