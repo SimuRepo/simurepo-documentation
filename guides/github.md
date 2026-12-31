@@ -19,6 +19,8 @@ In the local setup portal, a global or tenant administrator can connect a public
 
 After saving the frontend, a tenant administrator can open **Administration** then **Projects** and choose **Backend repositories**. Choose **Add public GitHub backend**, paste the repository URL, optionally enter a branch and choose **Review backend**. Verify the owner, repository and commit before choosing **Save backend**. Repeat for each service. You can mix public GitHub and Azure Repos regardless of the frontend provider.
 
+There is no fixed backend count. Fresh imports check up to three repositories at a time. GitHub must confirm that the repository is still public and has the same identity before SimuRepo can reuse its cached contracts. If a check fails, other repositories continue.
+
 Return to the application to [import and check backend coverage](azure-devops.md#connect-backend-repositories). Existing frontend connections and drafts stay in place.
 
 ## Try the project
