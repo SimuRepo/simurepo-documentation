@@ -96,7 +96,11 @@ Expand the application entry and choose the fictional application role if one is
 3. Check the runtime API counts. **Generated on demand** counts responses inferred as you navigate. **Unmapped** counts unsupported requests and **denied** counts access refusals. The counters track requests, so retries can increase them. Verify the screens that matter for the lesson.
 4. For a full application, choose **Use for rehearsal** to keep these settings temporarily, then **End preview**. Open the saved plan of your claimed training request in the same tab. Only the author starts a recording from rehearsal.
 
-The local React 18 profile checks package versions against the repository lockfile. It includes supported editors, tables, calendars, charts, drag-and-drop controls and mapping libraries. The runner installs only its own pinned public packages with install scripts disabled. A repository cannot choose install commands.
+SimuRepo uses the React and React DOM versions in one root npm v2/v3 or Yarn Classic lockfile to select a local offline profile. Both must match 18.3.1 or 19.3.1. Linked dependencies are checked against that profile. A different patch version may require a new profile.
+
+The React 19 profile supports selected React Router 7, React Admin and Tailwind 4 packages. When available, an entry using the in-memory FakeRest provider is preferred for offline preview. An entry requiring deployment settings can remain blocked. Some fonts, theme extensions and sample downloads are omitted. Do not enter service credentials. If a profile was added after import, restart the local services and import the saved revision again.
+
+The React 18 profile includes supported editors, tables, calendars, charts, drag-and-drop controls and mapping libraries. The runner installs only its own pinned public packages with install scripts disabled. A repository cannot choose install commands.
 
 End an existing preview and start a new one to pick up runner changes. For supported Axios requests, the runner reads the linked code to recognise lists, individual records, pagination and versioned API paths. It can supply a fictional profile, people for a picker, notification counts and a read-only app availability check. The availability check uses an isolated address and accepts only the expected query fields. It cannot update an account or grant access.
 
