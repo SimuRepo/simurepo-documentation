@@ -109,6 +109,8 @@ If the host is blocked, review the import diagnostics. Individual remote modules
 
 SimuRepo tries a new route or control before spending more time on another record with the same layout. It samples up to three targets for each recognised numeric record route or repeated table action. When a whole list appears together it picks the first, middle and last items. Links with different destinations such as details and edit stay separate. The walkthrough can still miss differences that only appear on individual records.
 
+For applications with a simulated navigation map, the runner uses the router?s index page, unambiguous child paths and nested links to build local destinations. It can recognise calendar filters and tab status changes without exporting query values. A filter change alone does not verify the click.
+
 Tabs in the same tab list keep their identity when a count badge changes or switching tabs changes the URL. For supported Faker imports, the walkthrough starts each isolated check with a consistent sequence of fictional data. Your interactive preview can show different examples.
 
 ### Read the results
@@ -128,6 +130,10 @@ Open **Route details** on a skipped check to compare the expected and reached sc
 **Visual change detected** means the runner saw a stable change, such as a new drawing on a canvas. The offline browser compares frames in memory. It excludes the clicked control and masks sensitive and moving regions from comparison. It sends no frames to the model or portal. This comparison can add time to a walkthrough. Small, transient or offscreen changes may go unverified.
 
 The walkthrough compares drawers, panels and selection state before and after an interaction. It can check a safe internal redirect separately. **Observed redirect matched** means a click reached a destination previously observed for that route. A safe internal popup destination can open in a fresh offline check with no access to the original window. External destinations stay blocked. A successful screen check leaves the original skipped click visible.
+
+**Application root** identifies the start address, which can differ from a page named Home. **External site blocked** and **Service link blocked** identify popup destinations the offline browser cannot open. These checks stay skipped.
+
+**Return from another tab to the original view** is a separate check for a record control that navigated to the view already on screen. The runner opens a different tab in a fresh session, then tries the original control. It checks that the address and visible content return to their earlier state. The original unchanged click stays skipped.
 
 When several safe alternatives are available, local AI can choose between an observed link, a fresh parent screen, a direct route or a redirect destination. It can also wait for a quiet screen before trying a delayed control. It receives only predefined labels describing the interaction, skip reason, navigation evidence and available choices. For example, it can learn that a tab followed a field change or that the screen was unchanged after waiting. If the model is unavailable, the runner uses the first safe option. Every alternative must pass its own check.
 
